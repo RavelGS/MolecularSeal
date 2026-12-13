@@ -19,8 +19,10 @@ class Ms60EbookSeeder extends Seeder
         $testPath = realpath(storage_path('framework/testing/catalog-ms60.sqlite'));
         $testSqlite = app()->environment('catalogtest') && config('database.default') === 'sqlite'
             && $testPath && realpath(config('database.connections.sqlite.database')) === $testPath;
-        if (!$localMariaDb && !$testSqlite) {
-            throw new RuntimeException('Gunakan MariaDB lokal Molecular Seal atau SQLite katalog uji.');
+        $productionImport = app()->environment('production') && config('database.default') === 'mysql'
+            && getenv('MS60_EBOOK_IMPORT') === '1';
+        if (!$localMariaDb && !$testSqlite && !$productionImport) {
+            throw new RuntimeException('Gunakan MariaDB lokal, SQLite katalog uji, atau impor production dengan MS60_EBOOK_IMPORT=1.');
         }
         $disk = Storage::disk('local');
         $manifest = $disk->get('books/ms60-ebook/pages.json');
