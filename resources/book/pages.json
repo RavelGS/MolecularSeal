@@ -1,0 +1,2276 @@
+{
+  "assets": [
+    {
+      "number": 1,
+      "title": "Bagaimana Darah Menutup Luka?",
+      "file": "spread-2.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          2,
+          "Buka petunjuk. Buka halaman 2",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          3,
+          "Pilih rekaman. Buka halaman 3",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Simpan Jejak Pengamatan",
+      "file": "spread-3.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          3,
+          "Pilih kasus. Buka halaman 3",
+          0.054945,
+          0.812621,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lihat jejak kuis. Buka halaman 32",
+          0.054945,
+          0.854369,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Pilih Satu Rekaman",
+      "file": "spread-3.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          6,
+          "Pilih Kasus 1. Buka halaman 6",
+          0.054945,
+          0.293204,
+          0.89011,
+          0.033981
+        ],
+        [
+          8,
+          "Pilih Kasus 2. Buka halaman 8",
+          0.054945,
+          0.334951,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Sebelum Membuka Rekaman",
+      "file": "spread-4.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          5,
+          "Amati respons awal. Buka halaman 5",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Luka Kecil, Respons Besar",
+      "file": "spread-4.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          4,
+          "A Memulihkan jaringan pembuluh sebagai tujuan seketika. Ke halaman 4",
+          0.054945,
+          0.384466,
+          0.89011,
+          0.101942
+        ],
+        [
+          11,
+          "B Membatasi kehilangan darah dari pembuluh yang terluka. Ke halaman 11",
+          0.054945,
+          0.495146,
+          0.89011,
+          0.101942
+        ],
+        [
+          34,
+          "C Meningkatkan aliran darah lokal agar bekuan cepat terbentuk. Ke halaman 34",
+          0.054945,
+          0.605825,
+          0.89011,
+          0.101942
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Kasus 1  Rekaman A",
+      "file": "spread-5.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          4,
+          "Mulai pengamatan dasar. Buka halaman 4",
+          0.054945,
+          0.468932,
+          0.89011,
+          0.033981
+        ],
+        [
+          7,
+          "Lanjut jika Q01, Q16, dan Q03 sudah dicatat. Buka halaman 7",
+          0.054945,
+          0.51068,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Permukaan Kontak",
+      "file": "spread-5.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          16,
+          "A XII berubah menjadi XIIa, lalu membantu mengaktifkan XI. Ke halaman 16",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.101942
+        ],
+        [
+          36,
+          "B VIIa berpasangan dengan faktor jaringan sebagai sinyal utama rekaman. Ke halaman 36",
+          0.054945,
+          0.554369,
+          0.89011,
+          0.101942
+        ],
+        [
+          10,
+          "C Trombin mengubah fibrinogen sebelum faktor kontak aktif. Ke halaman 10",
+          0.054945,
+          0.665049,
+          0.89011,
+          0.101942
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Kasus 2  Rekaman B",
+      "file": "spread-6.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          4,
+          "Mulai pengamatan dasar. Buka halaman 4",
+          0.054945,
+          0.468932,
+          0.89011,
+          0.033981
+        ],
+        [
+          9,
+          "Lanjut jika Q01, Q16, dan Q03 sudah dicatat. Buka halaman 9",
+          0.054945,
+          0.51068,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Sinyal dari Membran",
+      "file": "spread-6.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          37,
+          "A Xa dan Va pada permukaan fosfolipid. Ke halaman 37",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.074757
+        ],
+        [
+          8,
+          "B IXa dan VIIIa pada permukaan fosfolipid. Ke halaman 8",
+          0.054945,
+          0.527184,
+          0.89011,
+          0.074757
+        ],
+        [
+          14,
+          "C Tissue factor dan VIIa pada permukaan jaringan. Ke halaman 14",
+          0.054945,
+          0.61068,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Kontak di Tepi Pembuluh",
+      "file": "spread-7.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          11,
+          "Amati kontak awal. Buka halaman 11",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Cek kuis berikutnya. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Komponen pada Kontak Awal",
+      "file": "spread-7.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          10,
+          "A Fibrinogen dan trombin pada tahap awal kontak dinding. Ke halaman 10",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.101942
+        ],
+        [
+          12,
+          "B Kolagen subendotel dan faktor von Willebrand. Ke halaman 12",
+          0.054945,
+          0.554369,
+          0.89011,
+          0.074757
+        ],
+        [
+          35,
+          "C Plasmin dan tPA pada permukaan pembuluh. Ke halaman 35",
+          0.054945,
+          0.637864,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Dari Menempel ke Berkumpul",
+      "file": "spread-8.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          13,
+          "Analisis perekrutan. Buka halaman 13",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Cek kuis berikutnya. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Trombosit yang Berkumpul",
+      "file": "spread-8.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          32,
+          "A ADP dan TXA₂ yang dilepas trombosit teraktivasi. Ke halaman 32",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.074757
+        ],
+        [
+          12,
+          "B Fibrin yang dibentuk sebelum aktivasi trombosit. Ke halaman 12",
+          0.054945,
+          0.527184,
+          0.89011,
+          0.074757
+        ],
+        [
+          20,
+          "C Plasmin yang memecah fibrin di sekitar sumbat. Ke halaman 20",
+          0.054945,
+          0.61068,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Kasus 2  Pasangan pada Membran",
+      "file": "spread-9.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          15,
+          "Uji hubungan dengan X. Buka halaman 15",
+          0.054945,
+          0.468932,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lanjut menurut jejak. Buka halaman 32",
+          0.054945,
+          0.51068,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Dari Membran ke Faktor X",
+      "file": "spread-9.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          14,
+          "A Va langsung mengubah protrombin tanpa bantuan Xa. Ke halaman 14",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.074757
+        ],
+        [
+          18,
+          "B Kompleks TF–VIIa mengaktifkan X menjadi Xa. Ke halaman 18",
+          0.054945,
+          0.527184,
+          0.89011,
+          0.074757
+        ],
+        [
+          36,
+          "C TF–VIIa secara langsung membentuk serat fibrin. Ke halaman 36",
+          0.054945,
+          0.61068,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Kasus 1  Dua Sinyal Berikutnya",
+      "file": "spread-10.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          17,
+          "Cari pasangan pengaktif X. Buka halaman 17",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lanjut menurut jejak. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Pasangan yang Mengaktifkan X",
+      "file": "spread-10.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          18,
+          "A IXa dan VIIIa bersama Ca²⁺ pada fosfolipid. Ke halaman 18",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.074757
+        ],
+        [
+          16,
+          "B VIIa dan TF pada membran yang membawa TF. Ke halaman 16",
+          0.054945,
+          0.527184,
+          0.89011,
+          0.074757
+        ],
+        [
+          20,
+          "C Xa dan Va bersama Ca²⁺ pada fosfolipid. Ke halaman 20",
+          0.054945,
+          0.61068,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Menjejerkan Kedua Rekaman",
+      "file": "spread-11.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          19,
+          "Cari titik temu. Buka halaman 19",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Cek urutan sebelum menyambung. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Dua Rekaman, Satu Titik Temu",
+      "file": "spread-11.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          18,
+          "A XIIIa yang mengikat silang fibrin. Ke halaman 18",
+          0.054945,
+          0.415534,
+          0.89011,
+          0.074757
+        ],
+        [
+          20,
+          "B Xa yang ikut membentuk protrombinase. Ke halaman 20",
+          0.054945,
+          0.499029,
+          0.89011,
+          0.074757
+        ],
+        [
+          22,
+          "C Plasmin yang memotong serat fibrin. Ke halaman 22",
+          0.054945,
+          0.582524,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Perakitan di Permukaan",
+      "file": "spread-12.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          21,
+          "Analisis protrombinase. Buka halaman 21",
+          0.054945,
+          0.468932,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lanjut menurut jejak. Buka halaman 32",
+          0.054945,
+          0.51068,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Merakit Protrombinase",
+      "file": "spread-12.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          20,
+          "A VIIa, TF, Ca²⁺ dan permukaan jaringan. Ke halaman 20",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.074757
+        ],
+        [
+          24,
+          "B IXa, VIIIa, Ca²⁺ dan fosfolipid. Ke halaman 24",
+          0.054945,
+          0.527184,
+          0.89011,
+          0.074757
+        ],
+        [
+          22,
+          "C Xa, Va, Ca²⁺ dan fosfolipid. Ke halaman 22",
+          0.054945,
+          0.61068,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Komponen yang Mendukung Reaksi",
+      "file": "spread-13.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          23,
+          "Analisis peran ion. Buka halaman 23",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lanjut menurut jejak. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Peran Ion Kalsium",
+      "file": "spread-13.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          22,
+          "A Menjadi enzim yang memotong fibrinogen. Ke halaman 22",
+          0.054945,
+          0.412621,
+          0.89011,
+          0.074757
+        ],
+        [
+          24,
+          "B Membantu fungsi kompleks sebagai ion pendukung. Ke halaman 24",
+          0.054945,
+          0.496117,
+          0.89011,
+          0.074757
+        ],
+        [
+          20,
+          "C Menjadi substrat yang diubah menjadi trombin. Ke halaman 20",
+          0.054945,
+          0.579612,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Trombin dan Jaring Awal",
+      "file": "spread-14.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          25,
+          "Analisis pembentukan dan stabilisasi. Buka halaman 25",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lanjut menurut jejak. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Jaring yang Semakin Stabil",
+      "file": "spread-14.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          32,
+          "A Trombin membentuk fibrin dari fibrinogen, lalu XIIIa mengikat silang fibrin. Ke halaman 32",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.101942
+        ],
+        [
+          24,
+          "B XIIIa membentuk trombin dari protrombin, lalu plasmin merekatkan serat. Ke halaman 24",
+          0.054945,
+          0.554369,
+          0.89011,
+          0.101942
+        ],
+        [
+          30,
+          "C tPA membentuk fibrin dari fibrinogen, lalu Xa mengikat silang fibrin. Ke halaman 30",
+          0.054945,
+          0.665049,
+          0.89011,
+          0.101942
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 26,
+      "title": "Rekap Bukti Kasus 1",
+      "file": "spread-15.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          27,
+          "Susun simpulan Kasus 1. Buka halaman 27",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Periksa urutan. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 27,
+      "title": "Simpulan Analisis K1",
+      "file": "spread-15.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          36,
+          "A Jalur ekstrinsik menjadi fokus karena TF–VIIa tampak sebagai pemicu utama. Ke halaman 36",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.101942
+        ],
+        [
+          40,
+          "B Jalur intrinsik menjadi fokus karena urutan faktor kontak mendahului aktivasi X. Ke halaman 40",
+          0.054945,
+          0.554369,
+          0.89011,
+          0.101942
+        ],
+        [
+          39,
+          "C Jalur bersama menjadi pemicu awal karena trombin muncul sebelum X. Ke halaman 39",
+          0.054945,
+          0.665049,
+          0.89011,
+          0.101942
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 28,
+      "title": "Tutup Catatan Kasus",
+      "file": "spread-16.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          29,
+          "Susun simpulan Kasus 2. Buka halaman 29",
+          0.054945,
+          0.440777,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Periksa urutan. Buka halaman 32",
+          0.054945,
+          0.482524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 29,
+      "title": "Simpulan Analisis K2",
+      "file": "spread-16.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          36,
+          "A Jalur intrinsik menjadi fokus karena XIIa terlihat sebelum sinyal jaringan. Ke halaman 36",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.101942
+        ],
+        [
+          28,
+          "B Jalur bersama menjadi pemicu awal karena Xa langsung membentuk fibrin. Ke halaman 28",
+          0.054945,
+          0.554369,
+          0.89011,
+          0.101942
+        ],
+        [
+          40,
+          "C Jalur ekstrinsik menjadi fokus karena kompleks TF–VIIa mendahului Xa. Ke halaman 40",
+          0.054945,
+          0.665049,
+          0.89011,
+          0.101942
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 30,
+      "title": "Setelah Fibrin Stabil",
+      "file": "spread-17.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          31,
+          "Coba latihan retraksi. Buka halaman 31",
+          0.054945,
+          0.468932,
+          0.89011,
+          0.033981
+        ],
+        [
+          33,
+          "Coba latihan fibrinolisis. Buka halaman 33",
+          0.054945,
+          0.51068,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Lanjut menurut jejak. Buka halaman 32",
+          0.054945,
+          0.552427,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 31,
+      "title": "Bekuan yang Merapat",
+      "file": "spread-17.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          33,
+          "A Bekuan merapat dan serum keluar. Ke halaman 33",
+          0.054945,
+          0.415534,
+          0.89011,
+          0.074757
+        ],
+        [
+          38,
+          "B Fibrin terurai menjadi fragmen oleh plasmin. Ke halaman 38",
+          0.054945,
+          0.499029,
+          0.89011,
+          0.074757
+        ],
+        [
+          30,
+          "C Dinding pembuluh menyempit sebelum sumbat terbentuk. Ke halaman 30",
+          0.054945,
+          0.582524,
+          0.89011,
+          0.101942
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 32,
+      "title": "Satu Jejak untuk Setiap Kasus",
+      "file": "spread-18.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          5,
+          "Q01 / 1. Buka halaman 5",
+          0.054945,
+          0.293204,
+          0.89011,
+          0.033981
+        ],
+        [
+          11,
+          "Q16 / 2. Buka halaman 11",
+          0.054945,
+          0.334951,
+          0.89011,
+          0.033981
+        ],
+        [
+          13,
+          "Q03 / 3. Buka halaman 13",
+          0.054945,
+          0.376699,
+          0.89011,
+          0.033981
+        ],
+        [
+          7,
+          "Kasus 1 Q10 / 4. Buka halaman 7",
+          0.054945,
+          0.418447,
+          0.89011,
+          0.033981
+        ],
+        [
+          17,
+          "Kasus 1 Q11 / 5. Buka halaman 17",
+          0.054945,
+          0.460194,
+          0.89011,
+          0.033981
+        ],
+        [
+          9,
+          "Kasus 2 Q12 / 4. Buka halaman 9",
+          0.054945,
+          0.501942,
+          0.89011,
+          0.033981
+        ],
+        [
+          15,
+          "Kasus 2 Q13 / 5. Buka halaman 15",
+          0.054945,
+          0.543689,
+          0.89011,
+          0.033981
+        ],
+        [
+          19,
+          "Q07 / 6. Buka halaman 19",
+          0.054945,
+          0.585437,
+          0.89011,
+          0.033981
+        ],
+        [
+          21,
+          "Q09 / 7. Buka halaman 21",
+          0.054945,
+          0.627184,
+          0.89011,
+          0.033981
+        ],
+        [
+          23,
+          "Q17 / 8. Buka halaman 23",
+          0.054945,
+          0.668932,
+          0.89011,
+          0.033981
+        ],
+        [
+          25,
+          "Q08 / 9. Buka halaman 25",
+          0.054945,
+          0.71068,
+          0.89011,
+          0.033981
+        ],
+        [
+          26,
+          "Simpulan Kasus 1 / 10. Buka halaman 26",
+          0.054945,
+          0.752427,
+          0.89011,
+          0.033981
+        ],
+        [
+          28,
+          "Simpulan Kasus 2 / 10. Buka halaman 28",
+          0.054945,
+          0.794175,
+          0.89011,
+          0.033981
+        ],
+        [
+          40,
+          "Gerbang akhir. Buka halaman 40",
+          0.054945,
+          0.835922,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 33,
+      "title": "Setelah Bekuan Terbentuk",
+      "file": "spread-18.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          40,
+          "A tPA membantu aktivasi plasminogen. Plasmin memecah fibrin. Ke halaman 40",
+          0.054945,
+          0.443689,
+          0.89011,
+          0.101942
+        ],
+        [
+          38,
+          "B XIIIa mengubah fibrinogen menjadi plasmin. Ke halaman 38",
+          0.054945,
+          0.554369,
+          0.89011,
+          0.074757
+        ],
+        [
+          37,
+          "C Trombin memecah jaring fibrin agar bekuan larut. Ke halaman 37",
+          0.054945,
+          0.637864,
+          0.89011,
+          0.074757
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 34,
+      "title": "Hemostasis dan Sumbat Awal",
+      "file": "spread-19.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          35,
+          "Amati ilustrasi pembuluh. Buka halaman 35",
+          0.054945,
+          0.600971,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Kembali ke jejak. Buka halaman 32",
+          0.054945,
+          0.642718,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 35,
+      "title": "Membaca Ilustrasi Sumbat",
+      "file": "spread-19.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          34,
+          "Baca konsep dasar. Buka halaman 34",
+          0.054945,
+          0.595146,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Kembali ke jejak. Buka halaman 32",
+          0.054945,
+          0.636893,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 36,
+      "title": "Dua Pemicu dan Satu Jalur Bersama",
+      "file": "spread-20.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          37,
+          "Buka diagram jalur bersama. Buka halaman 37",
+          0.054945,
+          0.601942,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Kembali ke jejak. Buka halaman 32",
+          0.054945,
+          0.643689,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 37,
+      "title": "Dari Trombin ke Jaring Fibrin",
+      "file": "spread-20.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          36,
+          "Baca mekanismenya. Buka halaman 36",
+          0.054945,
+          0.605825,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Kembali ke jejak. Buka halaman 32",
+          0.054945,
+          0.647573,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 38,
+      "title": "Retraksi, Perbaikan, dan Fibrinolisis",
+      "file": "spread-21.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          39,
+          "Buka glosarium. Buka halaman 39",
+          0.054945,
+          0.418447,
+          0.89011,
+          0.033981
+        ],
+        [
+          30,
+          "Amati dua rekaman akhir. Buka halaman 30",
+          0.054945,
+          0.460194,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Kembali ke jejak. Buka halaman 32",
+          0.054945,
+          0.501942,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 39,
+      "title": "Glosarium Faktor dan Istilah",
+      "file": "spread-21.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          38,
+          "Baca proses pemulihan. Buka halaman 38",
+          0.054945,
+          0.78835,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Kembali ke jejak. Buka halaman 32",
+          0.054945,
+          0.830097,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 40,
+      "title": "Selesaikan Catatan Nara",
+      "file": "spread-22.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          32,
+          "Lengkapi kuis. Buka halaman 32",
+          0.054945,
+          0.600971,
+          0.89011,
+          0.033981
+        ],
+        [
+          46,
+          "Cocokkan jawaban setelah simpulan. Buka halaman 46",
+          0.054945,
+          0.642718,
+          0.89011,
+          0.033981
+        ],
+        [
+          41,
+          "Good Kasus 1. Buka halaman 41",
+          0.054945,
+          0.684466,
+          0.89011,
+          0.033981
+        ],
+        [
+          42,
+          "Good Kasus 2. Buka halaman 42",
+          0.054945,
+          0.726214,
+          0.89011,
+          0.033981
+        ],
+        [
+          43,
+          "Neutral bersama. Buka halaman 43",
+          0.054945,
+          0.767961,
+          0.89011,
+          0.033981
+        ],
+        [
+          44,
+          "Bad Kasus 1. Buka halaman 44",
+          0.054945,
+          0.809709,
+          0.89011,
+          0.033981
+        ],
+        [
+          45,
+          "Bad Kasus 2. Buka halaman 45",
+          0.054945,
+          0.851456,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 41,
+      "title": "Good Ending Kasus 1",
+      "file": "spread-22.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          46,
+          "Tinjau pembahasan. Buka halaman 46",
+          0.054945,
+          0.321359,
+          0.89011,
+          0.033981
+        ],
+        [
+          36,
+          "Tinjau materi. Buka halaman 36",
+          0.054945,
+          0.363107,
+          0.89011,
+          0.033981
+        ],
+        [
+          3,
+          "Mulai kasus baru. Buka halaman 3",
+          0.054945,
+          0.404854,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 42,
+      "title": "Good Ending Kasus 2",
+      "file": "spread-23.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          46,
+          "Tinjau pembahasan. Buka halaman 46",
+          0.054945,
+          0.321359,
+          0.89011,
+          0.033981
+        ],
+        [
+          36,
+          "Tinjau materi. Buka halaman 36",
+          0.054945,
+          0.363107,
+          0.89011,
+          0.033981
+        ],
+        [
+          3,
+          "Mulai kasus baru. Buka halaman 3",
+          0.054945,
+          0.404854,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 43,
+      "title": "Neutral Ending Bersama",
+      "file": "spread-23.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          46,
+          "Tinjau pembahasan. Buka halaman 46",
+          0.054945,
+          0.321359,
+          0.89011,
+          0.033981
+        ],
+        [
+          34,
+          "Tinjau materi. Buka halaman 34",
+          0.054945,
+          0.363107,
+          0.89011,
+          0.033981
+        ],
+        [
+          3,
+          "Mulai kasus baru. Buka halaman 3",
+          0.054945,
+          0.404854,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 44,
+      "title": "Bad Ending Kasus 1",
+      "file": "spread-24.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          46,
+          "Tinjau pembahasan. Buka halaman 46",
+          0.054945,
+          0.321359,
+          0.89011,
+          0.033981
+        ],
+        [
+          36,
+          "Tinjau materi. Buka halaman 36",
+          0.054945,
+          0.363107,
+          0.89011,
+          0.033981
+        ],
+        [
+          3,
+          "Mulai kasus baru. Buka halaman 3",
+          0.054945,
+          0.404854,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 45,
+      "title": "Bad Ending Kasus 2",
+      "file": "spread-24.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          46,
+          "Tinjau pembahasan. Buka halaman 46",
+          0.054945,
+          0.321359,
+          0.89011,
+          0.033981
+        ],
+        [
+          36,
+          "Tinjau materi. Buka halaman 36",
+          0.054945,
+          0.363107,
+          0.89011,
+          0.033981
+        ],
+        [
+          3,
+          "Mulai kasus baru. Buka halaman 3",
+          0.054945,
+          0.404854,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 46,
+      "title": "Pembahasan 1 dari 3",
+      "file": "spread-25.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          47,
+          "Pembahasan berikutnya. Buka halaman 47",
+          0.054945,
+          0.740777,
+          0.89011,
+          0.033981
+        ],
+        [
+          40,
+          "Kembali ke gerbang hasil. Buka halaman 40",
+          0.054945,
+          0.782524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Buka jejak kuis. Buka halaman 32",
+          0.054945,
+          0.824272,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 47,
+      "title": "Pembahasan 2 dari 3",
+      "file": "spread-25.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.51125,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          48,
+          "Pembahasan berikutnya. Buka halaman 48",
+          0.054945,
+          0.740777,
+          0.89011,
+          0.033981
+        ],
+        [
+          40,
+          "Kembali ke gerbang hasil. Buka halaman 40",
+          0.054945,
+          0.782524,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Buka jejak kuis. Buka halaman 32",
+          0.054945,
+          0.824272,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    },
+    {
+      "number": 48,
+      "title": "Pembahasan 3 dari 3",
+      "file": "spread-26.webp",
+      "width": 1200,
+      "height": 840,
+      "frame": [
+        0.03375,
+        0.0357143,
+        0.455,
+        0.9196429
+      ],
+      "links": [
+        [
+          40,
+          "Kembali ke gerbang hasil. Buka halaman 40",
+          0.054945,
+          0.76699,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Buka jejak kuis. Buka halaman 32",
+          0.054945,
+          0.808738,
+          0.89011,
+          0.033981
+        ],
+        [
+          32,
+          "Jejak soal · 32",
+          0.751374,
+          0.957282,
+          0.201923,
+          0.029126
+        ]
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "number": 5,
+      "title": "Luka Kecil, Respons Besar",
+      "file": "marker-5.jpg",
+      "width": 721,
+      "height": 1024,
+      "frame": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "links": [
+        [
+          11,
+          "A · Membentuk tulang baru pada lokasi cedera. Ke halaman 11",
+          0.11095700416088766,
+          0.455078125,
+          0.7780859916782247,
+          0.0810546875
+        ],
+        [
+          40,
+          "B · Membatasi kehilangan darah dari pembuluh yang terluka. Ke halaman 40",
+          0.11095700416088766,
+          0.548828125,
+          0.7780859916782247,
+          0.0810546875
+        ],
+        [
+          24,
+          "C · Menghentikan seluruh aliran darah di tubuh. Ke halaman 24",
+          0.11095700416088766,
+          0.642578125,
+          0.7780859916782247,
+          0.0810546875
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Komponen pada Kontak Awal",
+      "file": "marker-11.jpg",
+      "width": 721,
+      "height": 1024,
+      "frame": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "links": [
+        [
+          50,
+          "A · Plasmin dan tPA membantu trombosit melekat langsung pada area pembuluh yang cedera. Ke halaman 50",
+          0.11095700416088766,
+          0.4697265625,
+          0.7780859916782247,
+          0.0810546875
+        ],
+        [
+          9,
+          "B · Fibrin dan serum membantu trombosit melekat langsung pada area pembuluh yang cedera. Ke halaman 9",
+          0.11095700416088766,
+          0.5634765625,
+          0.7780859916782247,
+          0.0810546875
+        ],
+        [
+          24,
+          "C · Kolagen dan vWF membantu trombosit melekat pada area pembuluh darah yang cedera. Ke halaman 24",
+          0.11095700416088766,
+          0.6572265625,
+          0.7780859916782247,
+          0.0810546875
+        ]
+      ]
+    }
+  ]
+}

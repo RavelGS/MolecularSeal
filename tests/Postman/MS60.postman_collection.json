@@ -1,0 +1,2238 @@
+{
+  "info": {
+    "name": "MS60 | SQLite loopback only",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Tanpa token tugas",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/book-versions",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Form teacher",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Login teacher",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"teacher@ms60.test\",\"password\":\"Dummy-MS60-Only!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              "pm.collectionVariables.set(\"csrf\",decodeURIComponent(pm.cookies.get('XSRF-TOKEN')));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "HTML beranda teacher",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tolak publikasi teacher",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"public_practice\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Draf terlarang teacher",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Keluar teacher",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/keluar",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Form student",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Login student",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"student@ms60.test\",\"password\":\"Dummy-MS60-Only!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              "pm.collectionVariables.set(\"csrf\",decodeURIComponent(pm.cookies.get('XSRF-TOKEN')));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "HTML beranda student",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tolak publikasi student",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"public_practice\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Draf terlarang student",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Keluar student",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/keluar",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Form editor",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Login editor",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"editor@ms60.test\",\"password\":\"Dummy-MS60-Only!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              "pm.collectionVariables.set(\"csrf\",decodeURIComponent(pm.cookies.get('XSRF-TOKEN')));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "HTML katalog",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "HTML editor",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Baca K1",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"original\",JSON.stringify(pm.response.json().draft));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tarik sebelum pengujian",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/tarik",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Draf K2",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k2/revisions/1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().error.code===\"not_found\").to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Gambar draf K2",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k2/revisions/1/pages/p5/image",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Katalog kosong",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().data.length===0).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Buat draf",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"edition\":\"ms60-verifikasi\",\"case_key\":\"uji-crud\",\"draft\":{{original}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Baca draf",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().draft.pages.length===31).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tolak kunci asing",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{edit}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=JSON.parse(pm.collectionVariables.get(\"original\"));const q=d.pages[1].quizzes[0];q.correct_option_id=\"x\";pm.collectionVariables.set(\"edit\",JSON.stringify(d));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tolak rute asing",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{edit}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=JSON.parse(pm.collectionVariables.get(\"original\"));const q=d.pages[1].quizzes[0];q.options[0].next_page_id=\"p999\";pm.collectionVariables.set(\"edit\",JSON.stringify(d));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tolak opsi ganda",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{edit}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=JSON.parse(pm.collectionVariables.get(\"original\"));const q=d.pages[1].quizzes[0];q.options[0].id=\"b\";pm.collectionVariables.set(\"edit\",JSON.stringify(d));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Tolak atribut privat",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{edit}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=JSON.parse(pm.collectionVariables.get(\"original\"));const q=d.pages[1].quizzes[0];q.correct_answer=\"A\";pm.collectionVariables.set(\"edit\",JSON.stringify(d));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Ubah draf empat opsi",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{edit}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=JSON.parse(pm.collectionVariables.get(\"original\"));const q=d.pages[1].quizzes[0];d.title=\"Uji\";q.options.push({id:\"d\",label:\"D\",text:\"Uji\",next_page_id:\"p4\"});pm.collectionVariables.set(\"edit\",JSON.stringify(d));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Konfirmasi perubahan",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().draft.title===\"Uji\"&&pm.response.json().draft.pages[1].quizzes[0].options.length===4).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Hapus draf",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Draf dihapus",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan/uji-crud",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Persetujuan wajib",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\",()=>pm.response.to.have.status(422));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Judul uji",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{edit}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const d=JSON.parse(pm.collectionVariables.get(\"original\"));const q=d.pages[1].quizzes[0];d.title+=\" (uji)\";pm.collectionVariables.set(\"edit\",JSON.stringify(d));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Publikasi awal",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"public_practice\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"prev\",pm.response.json().revision);pm.collectionVariables.set(\"rev\",pm.response.json().revision);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Manifest awal",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"tag\",pm.response.headers.get('ETag'));pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().data.length===1).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Paket awal",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"old\",pm.response.text());"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Kembalikan judul buku",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"draft\":{{original}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Draf belum mengubah paket",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.text()===pm.collectionVariables.get(\"old\")).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Revisi judul",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"public_practice\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"rev\",pm.response.json().revision);pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().revision===Number(pm.collectionVariables.get(\"prev\"))+1).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Terbit ulang identik",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"public_practice\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().revision===Number(pm.collectionVariables.get(\"rev\"))).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Revisi awal utuh",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{prev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.text()===pm.collectionVariables.get(\"old\")).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "ETag lama",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "If-None-Match",
+            "value": "{{tag}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.headers.get(\"ETag\")!==pm.collectionVariables.get(\"tag\")).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Manifest publik",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"tag\",pm.response.headers.get('ETag'));pm.test(\"Isi respons\",()=>{const m=pm.response.json().data;pm.expect(m).to.have.length(1);pm.expect(m[0].entry_quiz_id).to.eql(\"Q01\");pm.expect(m[0].revision).to.eql(Number(pm.collectionVariables.get(\"rev\")));pm.expect(m[0].package_url).to.eql(\"/api/catalog/v1/cases/ms60-k1/revisions/\"+m[0].revision);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Katalog tetap",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "If-None-Match",
+            "value": "{{tag}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 304\",()=>pm.response.to.have.status(304));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.text()==='').to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Paket K1",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{const p=pm.response.json().data;const original=JSON.parse(pm.collectionVariables.get(\"original\"));pm.expect(p.title).to.eql(\"Kasus 1 Rekaman A\");pm.expect(p.pages.map(({image,...page})=>page)).to.eql(original.pages);pm.expect(p.pages.flatMap(x=>x.quizzes.map(q=>[x.number,q.id,q.correct_option_id].join(\"-\"))).join(\" \")).to.eql(\"5-Q01-b 7-Q10-a 11-Q16-b 13-Q03-a 17-Q11-a 19-Q07-b 21-Q09-c 23-Q17-b 25-Q08-a 27-Q04-b 31-Q18-a 33-Q15-a\");pm.collectionVariables.set(\"image\",JSON.stringify(p.pages[1].image));});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Gambar P5",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}/pages/p5/image",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{const i=JSON.parse(pm.collectionVariables.get(\"image\"));pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"image/png\");pm.expect(pm.response.stream.length).to.eql(i.byte_length);pm.expect(pm.response.headers.get(\"ETag\")).to.include(i.sha256);pm.expect(require(\"crypto-js\").SHA256(require(\"crypto-js\").lib.WordArray.create(pm.response.stream)).toString()).to.eql(i.sha256);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Gambar P9 milik K2",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}/pages/p9/image",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Revisi asing",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/99999",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Tarik K1",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/tarik",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Manifest setelah ditarik",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().data.length===0).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Paket ditarik",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Lama ditarik",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{prev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Media ditarik",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}/pages/p5/image",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/keluar",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Form admin",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Login admin",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/masuk",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin@ms60.test\",\"password\":\"Dummy-MS60-Only!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              "pm.collectionVariables.set(\"csrf\",decodeURIComponent(pm.cookies.get('XSRF-TOKEN')));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "HTML admin",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/latihan",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.text().match(/name=\"_token\" value=\"([^\"]+)\"/)[1]);"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Admin terbitkan kembali",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/latihan/ms60-k1/terbit",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"public_practice\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().revision===Number(pm.collectionVariables.get(\"rev\"))).to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8786/keluar",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\",()=>pm.response.to.have.status(302));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": false
+      }
+    },
+    {
+      "name": "Anonim setelah logout",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Isi respons\",()=>{pm.expect(pm.response.json().data.id===\"ms60-k1\").to.eql(true);});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Anonim gambar setelah logout",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases/ms60-k1/revisions/{{rev}}/pages/p5/image",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Anonim manifest setelah logout",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"tag\",pm.response.headers.get('ETag'));console.log(pm.response.text());"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    },
+    {
+      "name": "Anonim 304",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8786/api/catalog/v1/cases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "If-None-Match",
+            "value": "{{tag}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 304\",()=>pm.response.to.have.status(304));",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1619 @@
+{
+  "schema_version": 2,
+  "content_version": "molecular-seal-book-compact-48-v1",
+  "ending_pages": {
+    "K1": {
+      "good": 41,
+      "neutral": 43,
+      "bad": 44
+    },
+    "K2": {
+      "good": 42,
+      "neutral": 43,
+      "bad": 45
+    }
+  },
+  "quizzes": [
+    {
+      "quiz_id": "Q01",
+      "case_scope": "Bersama",
+      "book_page": 5,
+      "title": "Luka Kecil, Respons Besar",
+      "intro": "Nara mengamati respons tubuh setelah pembuluh cedera.",
+      "question": "Apa tujuan utama hemostasis pada situasi ini?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Memulihkan jaringan pembuluh sebagai tujuan seketika.",
+          "target": 4
+        },
+        {
+          "label": "B",
+          "text": "Membatasi kehilangan darah dari pembuluh yang terluka.",
+          "target": 11
+        },
+        {
+          "label": "C",
+          "text": "Meningkatkan aliran darah lokal agar bekuan cepat terbentuk.",
+          "target": 34
+        }
+      ],
+      "correct_answer": "B",
+      "hint": "Bedakan tujuan segera dengan perbaikan jaringan.",
+      "explanation": "Hemostasis membatasi kehilangan darah di lokasi cedera.",
+      "explanation_per_option": {
+        "A": "Perbaikan jaringan berlangsung kemudian.",
+        "B": "Hemostasis membatasi kehilangan darah di lokasi cedera.",
+        "C": "Konstriksi awal mengurangi aliran darah lokal."
+      },
+      "material_page": 34,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 2–4.",
+      "ar_reference": {
+        "asset_id": "AR01",
+        "animation_id": "AN01",
+        "prototype_target": "halaman5"
+      },
+      "legacy_book_page": 5
+    },
+    {
+      "quiz_id": "Q10",
+      "case_scope": "K1",
+      "book_page": 7,
+      "title": "Permukaan Kontak",
+      "intro": "Pada simulasi K1, Nara mengikuti perubahan faktor XII setelah bertemu permukaan kontak.",
+      "question": "Hasil mana yang paling sesuai dengan tahap awal pada rekaman K1?",
+      "options": [
+        {
+          "label": "A",
+          "text": "XII berubah menjadi XIIa, lalu membantu mengaktifkan XI.",
+          "target": 16
+        },
+        {
+          "label": "B",
+          "text": "VIIa berpasangan dengan faktor jaringan sebagai sinyal utama rekaman.",
+          "target": 36
+        },
+        {
+          "label": "C",
+          "text": "Trombin mengubah fibrinogen sebelum faktor kontak aktif.",
+          "target": 10
+        }
+      ],
+      "correct_answer": "A",
+      "hint": "Periksa faktor yang pertama kali berubah pada rekaman.",
+      "explanation": "Pada model klasik, XIIa meneruskan sinyal ke XI.",
+      "explanation_per_option": {
+        "A": "Pada model klasik, XIIa meneruskan sinyal ke XI.",
+        "B": "Kompleks TF–VIIa merupakan pemicu pembanding, bukan temuan awal K1.",
+        "C": "Trombin dan fibrin berada di bagian hilir."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K1"
+      ],
+      "weight": 1,
+      "source": "FK slide 6 dan 11; detail rantai klasik S2.",
+      "ar_reference": {
+        "asset_id": "AR03",
+        "animation_id": "AN03",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 7
+    },
+    {
+      "quiz_id": "Q12",
+      "case_scope": "K2",
+      "book_page": 9,
+      "title": "Sinyal dari Membran",
+      "intro": "Dalam rekaman K2, satu protein di permukaan jaringan berdekatan dengan faktor VII.",
+      "question": "Pasangan mana yang sesuai dengan pengamatan pembuka?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Xa dan Va pada permukaan fosfolipid.",
+          "target": 37
+        },
+        {
+          "label": "B",
+          "text": "IXa dan VIIIa pada permukaan fosfolipid.",
+          "target": 8
+        },
+        {
+          "label": "C",
+          "text": "Tissue factor dan VIIa pada permukaan jaringan.",
+          "target": 14
+        }
+      ],
+      "correct_answer": "C",
+      "hint": "Bedakan protein permukaan jaringan dari pasangan yang terbentuk lebih hilir.",
+      "explanation": "TF–VIIa merupakan kompleks yang disorot pada K2.",
+      "explanation_per_option": {
+        "A": "Xa–Va membentuk protrombinase di jalur bersama.",
+        "B": "IXa–VIIIa membentuk kompleks pengaktif X dari lintasan kontak klasik.",
+        "C": "TF–VIIa merupakan kompleks yang disorot pada K2."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6 dan 11; S2 dan S3.",
+      "ar_reference": {
+        "asset_id": "AR04",
+        "animation_id": "AN04",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 9
+    },
+    {
+      "quiz_id": "Q16",
+      "case_scope": "Bersama",
+      "book_page": 11,
+      "title": "Komponen pada Kontak Awal",
+      "intro": "Nara melihat beberapa trombosit menempel pada tepi pembuluh yang rusak.",
+      "question": "Komponen mana yang membantu trombosit melekat pada area cedera?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Fibrinogen dan trombin pada tahap awal kontak dinding.",
+          "target": 10
+        },
+        {
+          "label": "B",
+          "text": "Kolagen subendotel dan faktor von Willebrand.",
+          "target": 12
+        },
+        {
+          "label": "C",
+          "text": "Plasmin dan tPA pada permukaan pembuluh.",
+          "target": 35
+        }
+      ],
+      "correct_answer": "B",
+      "hint": "Perhatikan lapisan yang tersingkap saat endotel cedera.",
+      "explanation": "Kolagen yang tersingkap dan vWF berperan pada adhesi.",
+      "explanation_per_option": {
+        "A": "Trombin dan fibrinogen berkaitan dengan pembentukan fibrin.",
+        "B": "Kolagen yang tersingkap dan vWF berperan pada adhesi.",
+        "C": "tPA dan plasmin berkaitan dengan fibrinolisis."
+      },
+      "material_page": 34,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 5.",
+      "ar_reference": {
+        "asset_id": "AR02",
+        "animation_id": "AN02",
+        "prototype_target": "halaman11"
+      },
+      "legacy_book_page": 11
+    },
+    {
+      "quiz_id": "Q03",
+      "case_scope": "Bersama",
+      "book_page": 13,
+      "title": "Trombosit yang Berkumpul",
+      "intro": "Nara membandingkan trombosit yang menempel dengan yang mulai berkumpul.",
+      "question": "Apa yang mendukung perekrutan trombosit tambahan?",
+      "options": [
+        {
+          "label": "A",
+          "text": "ADP dan TXA₂ yang dilepas trombosit teraktivasi.",
+          "target": 32
+        },
+        {
+          "label": "B",
+          "text": "Fibrin yang dibentuk sebelum aktivasi trombosit.",
+          "target": 12
+        },
+        {
+          "label": "C",
+          "text": "Plasmin yang memecah fibrin di sekitar sumbat.",
+          "target": 20
+        }
+      ],
+      "correct_answer": "A",
+      "hint": "Cari sinyal yang dilepaskan setelah trombosit aktif.",
+      "explanation": "ADP dan TXA₂ mendukung perekrutan dan agregasi.",
+      "explanation_per_option": {
+        "A": "ADP dan TXA₂ mendukung perekrutan dan agregasi.",
+        "B": "Fibrin memperkuat sumbat dalam koagulasi.",
+        "C": "Plasmin memecah fibrin pada tahap fibrinolisis."
+      },
+      "material_page": 34,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 5.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 13
+    },
+    {
+      "quiz_id": "Q13",
+      "case_scope": "K2",
+      "book_page": 15,
+      "title": "Dari Membran ke Faktor X",
+      "intro": "Nara memperbesar titik kontak TF dan VIIa pada rekaman simulasi.",
+      "question": "Perubahan mana yang menghubungkan pengamatan K2 dengan jalur bersama?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Va langsung mengubah protrombin tanpa bantuan Xa.",
+          "target": 14
+        },
+        {
+          "label": "B",
+          "text": "Kompleks TF–VIIa mengaktifkan X menjadi Xa.",
+          "target": 18
+        },
+        {
+          "label": "C",
+          "text": "TF–VIIa secara langsung membentuk serat fibrin.",
+          "target": 36
+        }
+      ],
+      "correct_answer": "B",
+      "hint": "Cari produk yang dibutuhkan untuk membentuk protrombinase.",
+      "explanation": "Aktivasi X menghasilkan Xa untuk tahap bersama.",
+      "explanation_per_option": {
+        "A": "Va berperan sebagai kofaktor bagi Xa.",
+        "B": "Aktivasi X menghasilkan Xa untuk tahap bersama.",
+        "C": "Fibrin terbentuk setelah aktivitas trombin."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6, 9–12; S2 dan S3.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 15
+    },
+    {
+      "quiz_id": "Q11",
+      "case_scope": "K1",
+      "book_page": 17,
+      "title": "Pasangan yang Mengaktifkan X",
+      "intro": "Rekaman K1 menunjukkan XIa diikuti IXa. Nara mengamati IXa menemukan pasangannya.",
+      "question": "Kompleks mana yang meneruskan bukti K1 menuju X?",
+      "options": [
+        {
+          "label": "A",
+          "text": "IXa dan VIIIa bersama Ca²⁺ pada fosfolipid.",
+          "target": 18
+        },
+        {
+          "label": "B",
+          "text": "VIIa dan TF pada membran yang membawa TF.",
+          "target": 16
+        },
+        {
+          "label": "C",
+          "text": "Xa dan Va bersama Ca²⁺ pada fosfolipid.",
+          "target": 20
+        }
+      ],
+      "correct_answer": "A",
+      "hint": "Pilih kelompok yang bekerja sebelum X aktif.",
+      "explanation": "Tenase intrinsik IXa–VIIIa mengaktifkan X.",
+      "explanation_per_option": {
+        "A": "Tenase intrinsik IXa–VIIIa mengaktifkan X.",
+        "B": "TF–VIIa adalah mekanisme pemicu pembanding.",
+        "C": "Xa–Va menggunakan Xa yang sudah terbentuk."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K1"
+      ],
+      "weight": 1,
+      "source": "FK slide 6 dan 11; rincian S2.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 31
+    },
+    {
+      "quiz_id": "Q07",
+      "case_scope": "Bersama",
+      "book_page": 19,
+      "title": "Dua Rekaman, Satu Titik Temu",
+      "intro": "Nara menjejerkan hasil akhir bagian awal dari K1 dan K2.",
+      "question": "Produk awal mana yang dapat diteruskan dari kedua lintasan menuju jalur bersama?",
+      "options": [
+        {
+          "label": "A",
+          "text": "XIIIa yang mengikat silang fibrin.",
+          "target": 18
+        },
+        {
+          "label": "B",
+          "text": "Xa yang ikut membentuk protrombinase.",
+          "target": 20
+        },
+        {
+          "label": "C",
+          "text": "Plasmin yang memotong serat fibrin.",
+          "target": 22
+        }
+      ],
+      "correct_answer": "B",
+      "hint": "Tentukan faktor aktif yang muncul sebelum trombin.",
+      "explanation": "Xa merupakan titik temu utama pada peta klasik.",
+      "explanation_per_option": {
+        "A": "XIIIa bekerja saat fibrin distabilkan.",
+        "B": "Xa merupakan titik temu utama pada peta klasik.",
+        "C": "Plasmin bekerja dalam penguraian fibrin."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6, 9–13; detail Xa S2.",
+      "ar_reference": {
+        "asset_id": "AR05",
+        "animation_id": "AN05",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 21
+    },
+    {
+      "quiz_id": "Q09",
+      "case_scope": "Bersama",
+      "book_page": 21,
+      "title": "Merakit Protrombinase",
+      "intro": "Nara memisahkan komponen yang berada di permukaan fosfolipid dari substratnya.",
+      "question": "Susunan mana yang tepat untuk kompleks protrombinase?",
+      "options": [
+        {
+          "label": "A",
+          "text": "VIIa, TF, Ca²⁺ dan permukaan jaringan.",
+          "target": 20
+        },
+        {
+          "label": "B",
+          "text": "IXa, VIIIa, Ca²⁺ dan fosfolipid.",
+          "target": 24
+        },
+        {
+          "label": "C",
+          "text": "Xa, Va, Ca²⁺ dan fosfolipid.",
+          "target": 22
+        }
+      ],
+      "correct_answer": "C",
+      "hint": "Bedakan pengaktif X dari kompleks yang mengubah protrombin.",
+      "explanation": "Xa adalah enzim dan Va kofaktor pada protrombinase.",
+      "explanation_per_option": {
+        "A": "TF–VIIa adalah kompleks yang mengawali lintasan terkait TF.",
+        "B": "IXa–VIIIa mengaktifkan X sebagai tenase intrinsik.",
+        "C": "Xa adalah enzim dan Va kofaktor pada protrombinase."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6, 9–13; rincian kompleks S2.",
+      "ar_reference": {
+        "asset_id": "AR05",
+        "animation_id": "AN06",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 23
+    },
+    {
+      "quiz_id": "Q17",
+      "case_scope": "Bersama",
+      "book_page": 23,
+      "title": "Peran Ion Kalsium",
+      "intro": "Nara melihat Ca²⁺ berada di sekitar kompleks yang dirakit pada permukaan.",
+      "question": "Bagaimana peran faktor IV pada model ini?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Menjadi enzim yang memotong fibrinogen.",
+          "target": 22
+        },
+        {
+          "label": "B",
+          "text": "Membantu fungsi kompleks sebagai ion pendukung.",
+          "target": 24
+        },
+        {
+          "label": "C",
+          "text": "Menjadi substrat yang diubah menjadi trombin.",
+          "target": 20
+        }
+      ],
+      "correct_answer": "B",
+      "hint": "Bedakan ion, enzim, dan bahan yang mengalami perubahan.",
+      "explanation": "Faktor IV adalah Ca²⁺ dan mendukung sejumlah reaksi.",
+      "explanation_per_option": {
+        "A": "Pemotongan fibrinogen dilakukan oleh trombin.",
+        "B": "Faktor IV adalah Ca²⁺ dan mendukung sejumlah reaksi.",
+        "C": "Protrombin adalah substrat pembentukan trombin."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6, 11 dan 13.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 27
+    },
+    {
+      "quiz_id": "Q08",
+      "case_scope": "Bersama",
+      "book_page": 25,
+      "title": "Jaring yang Semakin Stabil",
+      "intro": "Nara membandingkan jaring fibrin awal dengan jaring setelah stabilisasi.",
+      "question": "Pasangan proses mana yang menjelaskan pembentukan dan penguatan jaring?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Trombin membentuk fibrin dari fibrinogen, lalu XIIIa mengikat silang fibrin.",
+          "target": 32
+        },
+        {
+          "label": "B",
+          "text": "XIIIa membentuk trombin dari protrombin, lalu plasmin merekatkan serat.",
+          "target": 24
+        },
+        {
+          "label": "C",
+          "text": "tPA membentuk fibrin dari fibrinogen, lalu Xa mengikat silang fibrin.",
+          "target": 30
+        }
+      ],
+      "correct_answer": "A",
+      "hint": "Bedakan enzim yang membentuk fibrin dan faktor yang menguatkannya.",
+      "explanation": "Trombin menghasilkan monomer fibrin. XIIIa menstabilkan jaringan dengan ikatan silang.",
+      "explanation_per_option": {
+        "A": "Trombin menghasilkan monomer fibrin. XIIIa menstabilkan jaringan dengan ikatan silang.",
+        "B": "Protrombinase menghasilkan trombin dan plasmin membantu fibrinolisis.",
+        "C": "tPA mengaktifkan plasminogen. Xa berperan lebih hulu."
+      },
+      "material_page": 37,
+      "required": true,
+      "required_for": [
+        "K1",
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6 dan 12–13.",
+      "ar_reference": {
+        "asset_id": "AR06",
+        "animation_id": "AN07",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 35
+    },
+    {
+      "quiz_id": "Q04",
+      "case_scope": "K1",
+      "book_page": 27,
+      "title": "Simpulan Analisis K1",
+      "intro": "Nara meninjau jejak XII, XI, IX dan pasangan VIIIa sebelum X.",
+      "question": "Simpulan mana yang paling kuat berdasarkan bukti K1?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Jalur ekstrinsik menjadi fokus karena TF–VIIa tampak sebagai pemicu utama.",
+          "target": 36
+        },
+        {
+          "label": "B",
+          "text": "Jalur intrinsik menjadi fokus karena urutan faktor kontak mendahului aktivasi X.",
+          "target": 40
+        },
+        {
+          "label": "C",
+          "text": "Jalur bersama menjadi pemicu awal karena trombin muncul sebelum X.",
+          "target": 39
+        }
+      ],
+      "correct_answer": "B",
+      "hint": "Gabungkan bukti awal dengan kompleks yang mengaktifkan X.",
+      "explanation": "Dalam model klasik, XII–XI–IX dan VIIIa mendukung simpulan ini.",
+      "explanation_per_option": {
+        "A": "Bukti pemicu di K1 adalah faktor kontak, bukan kompleks TF–VIIa.",
+        "B": "Dalam model klasik, XII–XI–IX dan VIIIa mendukung simpulan ini.",
+        "C": "Trombin muncul setelah Xa berperan dalam protrombinase."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K1"
+      ],
+      "weight": 1,
+      "source": "FK slide 6, 9–13; model klasik S2.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 33
+    },
+    {
+      "quiz_id": "Q14",
+      "case_scope": "K2",
+      "book_page": 29,
+      "title": "Simpulan Analisis K2",
+      "intro": "Nara membandingkan bukti permukaan jaringan, VIIa, dan pembentukan Xa.",
+      "question": "Simpulan mana yang paling kuat berdasarkan bukti K2?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Jalur intrinsik menjadi fokus karena XIIa terlihat sebelum sinyal jaringan.",
+          "target": 36
+        },
+        {
+          "label": "B",
+          "text": "Jalur bersama menjadi pemicu awal karena Xa langsung membentuk fibrin.",
+          "target": 28
+        },
+        {
+          "label": "C",
+          "text": "Jalur ekstrinsik menjadi fokus karena kompleks TF–VIIa mendahului Xa.",
+          "target": 40
+        }
+      ],
+      "correct_answer": "C",
+      "hint": "Cari bukti yang mendahului X aktif, lalu bedakan pemicu dari hasil bersama.",
+      "explanation": "TF–VIIa mendahului Xa dan mendukung simpulan ini.",
+      "explanation_per_option": {
+        "A": "Bukti yang ditampilkan pada K2 menyoroti TF dan VIIa.",
+        "B": "Xa mendukung pembentukan trombin melalui protrombinase.",
+        "C": "TF–VIIa mendahului Xa dan mendukung simpulan ini."
+      },
+      "material_page": 36,
+      "required": true,
+      "required_for": [
+        "K2"
+      ],
+      "weight": 1,
+      "source": "FK slide 6 dan 9–13; S2 dan S3.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 37
+    },
+    {
+      "quiz_id": "Q18",
+      "case_scope": "Bersama",
+      "book_page": 31,
+      "title": "Bekuan yang Merapat",
+      "intro": "Dari dua rekaman, Nara melihat salah satu bekuan mengecil.",
+      "question": "Apa pengamatan yang paling sesuai dengan retraksi bekuan?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Bekuan merapat dan serum keluar.",
+          "target": 33
+        },
+        {
+          "label": "B",
+          "text": "Fibrin terurai menjadi fragmen oleh plasmin.",
+          "target": 38
+        },
+        {
+          "label": "C",
+          "text": "Dinding pembuluh menyempit sebelum sumbat terbentuk.",
+          "target": 30
+        }
+      ],
+      "correct_answer": "A",
+      "hint": "Bedakan bekuan yang merapat dari serat yang diurai.",
+      "explanation": "Tarikan trombosit memadatkan bekuan dan memeras serum.",
+      "explanation_per_option": {
+        "A": "Tarikan trombosit memadatkan bekuan dan memeras serum.",
+        "B": "Pemecahan fibrin merupakan fibrinolisis.",
+        "C": "Penyempitan pembuluh merupakan konstriksi awal."
+      },
+      "material_page": 38,
+      "required": false,
+      "required_for": [],
+      "weight": 0,
+      "source": "FK slide 7.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 19
+    },
+    {
+      "quiz_id": "Q15",
+      "case_scope": "Bersama",
+      "book_page": 33,
+      "title": "Setelah Bekuan Terbentuk",
+      "intro": "Ketika fase pemulihan berlangsung, Nara melihat jaring fibrin berkurang.",
+      "question": "Rangkaian mana yang menerangkan penguraian serat itu?",
+      "options": [
+        {
+          "label": "A",
+          "text": "tPA membantu aktivasi plasminogen. Plasmin memecah fibrin.",
+          "target": 40
+        },
+        {
+          "label": "B",
+          "text": "XIIIa mengubah fibrinogen menjadi plasmin.",
+          "target": 38
+        },
+        {
+          "label": "C",
+          "text": "Trombin memecah jaring fibrin agar bekuan larut.",
+          "target": 37
+        }
+      ],
+      "correct_answer": "A",
+      "hint": "Cari aktivator plasminogen dan enzim pemecah fibrin.",
+      "explanation": "tPA membantu terbentuknya plasmin yang menguraikan fibrin.",
+      "explanation_per_option": {
+        "A": "tPA membantu terbentuknya plasmin yang menguraikan fibrin.",
+        "B": "XIIIa menstabilkan fibrin melalui ikatan silang.",
+        "C": "Trombin menghasilkan fibrin dari fibrinogen."
+      },
+      "material_page": 38,
+      "required": false,
+      "required_for": [],
+      "weight": 0,
+      "source": "FK slide 7.",
+      "ar_reference": {
+        "asset_id": "",
+        "animation_id": "",
+        "prototype_target": ""
+      },
+      "legacy_book_page": 39
+    }
+  ],
+  "cases": {
+    "K1": {
+      "entry_page": 6,
+      "intro_page": 6,
+      "required_sequence": [
+        5,
+        11,
+        13,
+        7,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27
+      ]
+    },
+    "K2": {
+      "entry_page": 8,
+      "intro_page": 8,
+      "required_sequence": [
+        5,
+        11,
+        13,
+        9,
+        15,
+        19,
+        21,
+        23,
+        25,
+        29
+      ]
+    }
+  },
+  "routing_pages": [
+    {
+      "page_number": 1,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Bagaimana Darah Menutup Luka?",
+      "navigation": [
+        {
+          "target": 2,
+          "label": "Buka petunjuk",
+          "detail": "Buka halaman 2"
+        },
+        {
+          "target": 3,
+          "label": "Pilih rekaman",
+          "detail": "Buka halaman 3"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 2,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Simpan Jejak Pengamatan",
+      "navigation": [
+        {
+          "target": 3,
+          "label": "Pilih kasus",
+          "detail": "Buka halaman 3"
+        },
+        {
+          "target": 32,
+          "label": "Lihat jejak kuis",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 3,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Pilih Satu Rekaman",
+      "navigation": [
+        {
+          "target": 6,
+          "label": "Pilih Kasus 1",
+          "detail": "Buka halaman 6"
+        },
+        {
+          "target": 8,
+          "label": "Pilih Kasus 2",
+          "detail": "Buka halaman 8"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 4,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Sebelum Membuka Rekaman",
+      "navigation": [
+        {
+          "target": 5,
+          "label": "Amati respons awal",
+          "detail": "Buka halaman 5"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 5,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Luka Kecil, Respons Besar",
+      "navigation": [],
+      "ar_asset_id": "AR01"
+    },
+    {
+      "page_number": 6,
+      "page_type": "adegan",
+      "case_scope": "K1",
+      "title": "Kasus 1  Rekaman A",
+      "navigation": [
+        {
+          "target": 4,
+          "label": "Mulai pengamatan dasar",
+          "detail": "Buka halaman 4"
+        },
+        {
+          "target": 7,
+          "label": "Lanjut jika Q01, Q16, dan Q03 sudah dicatat",
+          "detail": "Buka halaman 7"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 7,
+      "page_type": "kuis",
+      "case_scope": "K1",
+      "title": "Permukaan Kontak",
+      "navigation": [],
+      "ar_asset_id": "AR03"
+    },
+    {
+      "page_number": 8,
+      "page_type": "adegan",
+      "case_scope": "K2",
+      "title": "Kasus 2  Rekaman B",
+      "navigation": [
+        {
+          "target": 4,
+          "label": "Mulai pengamatan dasar",
+          "detail": "Buka halaman 4"
+        },
+        {
+          "target": 9,
+          "label": "Lanjut jika Q01, Q16, dan Q03 sudah dicatat",
+          "detail": "Buka halaman 9"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 9,
+      "page_type": "kuis",
+      "case_scope": "K2",
+      "title": "Sinyal dari Membran",
+      "navigation": [],
+      "ar_asset_id": "AR04"
+    },
+    {
+      "page_number": 10,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Kontak di Tepi Pembuluh",
+      "navigation": [
+        {
+          "target": 11,
+          "label": "Amati kontak awal",
+          "detail": "Buka halaman 11"
+        },
+        {
+          "target": 32,
+          "label": "Cek kuis berikutnya",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 11,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Komponen pada Kontak Awal",
+      "navigation": [],
+      "ar_asset_id": "AR02"
+    },
+    {
+      "page_number": 12,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Dari Menempel ke Berkumpul",
+      "navigation": [
+        {
+          "target": 13,
+          "label": "Analisis perekrutan",
+          "detail": "Buka halaman 13"
+        },
+        {
+          "target": 32,
+          "label": "Cek kuis berikutnya",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 13,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Trombosit yang Berkumpul",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 14,
+      "page_type": "adegan",
+      "case_scope": "K2",
+      "title": "Kasus 2  Pasangan pada Membran",
+      "navigation": [
+        {
+          "target": 15,
+          "label": "Uji hubungan dengan X",
+          "detail": "Buka halaman 15"
+        },
+        {
+          "target": 32,
+          "label": "Lanjut menurut jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 15,
+      "page_type": "kuis",
+      "case_scope": "K2",
+      "title": "Dari Membran ke Faktor X",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 16,
+      "page_type": "adegan",
+      "case_scope": "K1",
+      "title": "Kasus 1  Dua Sinyal Berikutnya",
+      "navigation": [
+        {
+          "target": 17,
+          "label": "Cari pasangan pengaktif X",
+          "detail": "Buka halaman 17"
+        },
+        {
+          "target": 32,
+          "label": "Lanjut menurut jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 17,
+      "page_type": "kuis",
+      "case_scope": "K1",
+      "title": "Pasangan yang Mengaktifkan X",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 18,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Menjejerkan Kedua Rekaman",
+      "navigation": [
+        {
+          "target": 19,
+          "label": "Cari titik temu",
+          "detail": "Buka halaman 19"
+        },
+        {
+          "target": 32,
+          "label": "Cek urutan sebelum menyambung",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 19,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Dua Rekaman, Satu Titik Temu",
+      "navigation": [],
+      "ar_asset_id": "AR05"
+    },
+    {
+      "page_number": 20,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Perakitan di Permukaan",
+      "navigation": [
+        {
+          "target": 21,
+          "label": "Analisis protrombinase",
+          "detail": "Buka halaman 21"
+        },
+        {
+          "target": 32,
+          "label": "Lanjut menurut jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 21,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Merakit Protrombinase",
+      "navigation": [],
+      "ar_asset_id": "AR05"
+    },
+    {
+      "page_number": 22,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Komponen yang Mendukung Reaksi",
+      "navigation": [
+        {
+          "target": 23,
+          "label": "Analisis peran ion",
+          "detail": "Buka halaman 23"
+        },
+        {
+          "target": 32,
+          "label": "Lanjut menurut jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 23,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Peran Ion Kalsium",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 24,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Trombin dan Jaring Awal",
+      "navigation": [
+        {
+          "target": 25,
+          "label": "Analisis pembentukan dan stabilisasi",
+          "detail": "Buka halaman 25"
+        },
+        {
+          "target": 32,
+          "label": "Lanjut menurut jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 25,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Jaring yang Semakin Stabil",
+      "navigation": [],
+      "ar_asset_id": "AR06"
+    },
+    {
+      "page_number": 26,
+      "page_type": "adegan",
+      "case_scope": "K1",
+      "title": "Rekap Bukti Kasus 1",
+      "navigation": [
+        {
+          "target": 27,
+          "label": "Susun simpulan Kasus 1",
+          "detail": "Buka halaman 27"
+        },
+        {
+          "target": 32,
+          "label": "Periksa urutan",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 27,
+      "page_type": "kuis",
+      "case_scope": "K1",
+      "title": "Simpulan Analisis K1",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 28,
+      "page_type": "adegan",
+      "case_scope": "K2",
+      "title": "Tutup Catatan Kasus",
+      "navigation": [
+        {
+          "target": 29,
+          "label": "Susun simpulan Kasus 2",
+          "detail": "Buka halaman 29"
+        },
+        {
+          "target": 32,
+          "label": "Periksa urutan",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 29,
+      "page_type": "kuis",
+      "case_scope": "K2",
+      "title": "Simpulan Analisis K2",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 30,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Setelah Fibrin Stabil",
+      "navigation": [
+        {
+          "target": 31,
+          "label": "Coba latihan retraksi",
+          "detail": "Buka halaman 31"
+        },
+        {
+          "target": 33,
+          "label": "Coba latihan fibrinolisis",
+          "detail": "Buka halaman 33"
+        },
+        {
+          "target": 32,
+          "label": "Lanjut menurut jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 31,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Bekuan yang Merapat",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 32,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Satu Jejak untuk Setiap Kasus",
+      "navigation": [
+        {
+          "target": 5,
+          "label": "Q01 / 1",
+          "detail": "Buka halaman 5"
+        },
+        {
+          "target": 11,
+          "label": "Q16 / 2",
+          "detail": "Buka halaman 11"
+        },
+        {
+          "target": 13,
+          "label": "Q03 / 3",
+          "detail": "Buka halaman 13"
+        },
+        {
+          "target": 7,
+          "label": "Kasus 1   Q10 / 4",
+          "detail": "Buka halaman 7"
+        },
+        {
+          "target": 17,
+          "label": "Kasus 1   Q11 / 5",
+          "detail": "Buka halaman 17"
+        },
+        {
+          "target": 9,
+          "label": "Kasus 2   Q12 / 4",
+          "detail": "Buka halaman 9"
+        },
+        {
+          "target": 15,
+          "label": "Kasus 2   Q13 / 5",
+          "detail": "Buka halaman 15"
+        },
+        {
+          "target": 19,
+          "label": "Q07 / 6",
+          "detail": "Buka halaman 19"
+        },
+        {
+          "target": 21,
+          "label": "Q09 / 7",
+          "detail": "Buka halaman 21"
+        },
+        {
+          "target": 23,
+          "label": "Q17 / 8",
+          "detail": "Buka halaman 23"
+        },
+        {
+          "target": 25,
+          "label": "Q08 / 9",
+          "detail": "Buka halaman 25"
+        },
+        {
+          "target": 26,
+          "label": "Simpulan Kasus 1 / 10",
+          "detail": "Buka halaman 26"
+        },
+        {
+          "target": 28,
+          "label": "Simpulan Kasus 2 / 10",
+          "detail": "Buka halaman 28"
+        },
+        {
+          "target": 40,
+          "label": "Gerbang akhir",
+          "detail": "Buka halaman 40"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 33,
+      "page_type": "kuis",
+      "case_scope": "Bersama",
+      "title": "Setelah Bekuan Terbentuk",
+      "navigation": [],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 34,
+      "page_type": "materi",
+      "case_scope": "Bersama",
+      "title": "Hemostasis dan Sumbat Awal",
+      "navigation": [
+        {
+          "target": 35,
+          "label": "Amati ilustrasi pembuluh",
+          "detail": "Buka halaman 35"
+        },
+        {
+          "target": 32,
+          "label": "Kembali ke jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 35,
+      "page_type": "materi",
+      "case_scope": "Bersama",
+      "title": "Membaca Ilustrasi Sumbat",
+      "navigation": [
+        {
+          "target": 34,
+          "label": "Baca konsep dasar",
+          "detail": "Buka halaman 34"
+        },
+        {
+          "target": 32,
+          "label": "Kembali ke jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 36,
+      "page_type": "materi",
+      "case_scope": "Bersama",
+      "title": "Dua Pemicu dan Satu Jalur Bersama",
+      "navigation": [
+        {
+          "target": 37,
+          "label": "Buka diagram jalur bersama",
+          "detail": "Buka halaman 37"
+        },
+        {
+          "target": 32,
+          "label": "Kembali ke jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 37,
+      "page_type": "materi",
+      "case_scope": "Bersama",
+      "title": "Dari Trombin ke Jaring Fibrin",
+      "navigation": [
+        {
+          "target": 36,
+          "label": "Baca mekanismenya",
+          "detail": "Buka halaman 36"
+        },
+        {
+          "target": 32,
+          "label": "Kembali ke jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": "AR06"
+    },
+    {
+      "page_number": 38,
+      "page_type": "materi",
+      "case_scope": "Bersama",
+      "title": "Retraksi, Perbaikan, dan Fibrinolisis",
+      "navigation": [
+        {
+          "target": 39,
+          "label": "Buka glosarium",
+          "detail": "Buka halaman 39"
+        },
+        {
+          "target": 30,
+          "label": "Amati dua rekaman akhir",
+          "detail": "Buka halaman 30"
+        },
+        {
+          "target": 32,
+          "label": "Kembali ke jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 39,
+      "page_type": "glosarium",
+      "case_scope": "Bersama",
+      "title": "Glosarium Faktor dan Istilah",
+      "navigation": [
+        {
+          "target": 38,
+          "label": "Baca proses pemulihan",
+          "detail": "Buka halaman 38"
+        },
+        {
+          "target": 32,
+          "label": "Kembali ke jejak",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": "AR06"
+    },
+    {
+      "page_number": 40,
+      "page_type": "adegan",
+      "case_scope": "Bersama",
+      "title": "Selesaikan Catatan Nara",
+      "navigation": [
+        {
+          "target": 32,
+          "label": "Lengkapi kuis",
+          "detail": "Buka halaman 32"
+        },
+        {
+          "target": 46,
+          "label": "Cocokkan jawaban setelah simpulan",
+          "detail": "Buka halaman 46"
+        },
+        {
+          "target": 41,
+          "label": "Good Kasus 1",
+          "detail": "Buka halaman 41"
+        },
+        {
+          "target": 42,
+          "label": "Good Kasus 2",
+          "detail": "Buka halaman 42"
+        },
+        {
+          "target": 43,
+          "label": "Neutral bersama",
+          "detail": "Buka halaman 43"
+        },
+        {
+          "target": 44,
+          "label": "Bad Kasus 1",
+          "detail": "Buka halaman 44"
+        },
+        {
+          "target": 45,
+          "label": "Bad Kasus 2",
+          "detail": "Buka halaman 45"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 41,
+      "page_type": "ending",
+      "case_scope": "K1",
+      "title": "Good Ending Kasus 1",
+      "navigation": [
+        {
+          "target": 46,
+          "label": "Tinjau pembahasan",
+          "detail": "Buka halaman 46"
+        },
+        {
+          "target": 36,
+          "label": "Tinjau materi",
+          "detail": "Buka halaman 36"
+        },
+        {
+          "target": 3,
+          "label": "Mulai kasus baru",
+          "detail": "Buka halaman 3"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 42,
+      "page_type": "ending",
+      "case_scope": "K2",
+      "title": "Good Ending Kasus 2",
+      "navigation": [
+        {
+          "target": 46,
+          "label": "Tinjau pembahasan",
+          "detail": "Buka halaman 46"
+        },
+        {
+          "target": 36,
+          "label": "Tinjau materi",
+          "detail": "Buka halaman 36"
+        },
+        {
+          "target": 3,
+          "label": "Mulai kasus baru",
+          "detail": "Buka halaman 3"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 43,
+      "page_type": "ending",
+      "case_scope": "Bersama",
+      "title": "Neutral Ending Bersama",
+      "navigation": [
+        {
+          "target": 46,
+          "label": "Tinjau pembahasan",
+          "detail": "Buka halaman 46"
+        },
+        {
+          "target": 34,
+          "label": "Tinjau materi",
+          "detail": "Buka halaman 34"
+        },
+        {
+          "target": 3,
+          "label": "Mulai kasus baru",
+          "detail": "Buka halaman 3"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 44,
+      "page_type": "ending",
+      "case_scope": "K1",
+      "title": "Bad Ending Kasus 1",
+      "navigation": [
+        {
+          "target": 46,
+          "label": "Tinjau pembahasan",
+          "detail": "Buka halaman 46"
+        },
+        {
+          "target": 36,
+          "label": "Tinjau materi",
+          "detail": "Buka halaman 36"
+        },
+        {
+          "target": 3,
+          "label": "Mulai kasus baru",
+          "detail": "Buka halaman 3"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 45,
+      "page_type": "ending",
+      "case_scope": "K2",
+      "title": "Bad Ending Kasus 2",
+      "navigation": [
+        {
+          "target": 46,
+          "label": "Tinjau pembahasan",
+          "detail": "Buka halaman 46"
+        },
+        {
+          "target": 36,
+          "label": "Tinjau materi",
+          "detail": "Buka halaman 36"
+        },
+        {
+          "target": 3,
+          "label": "Mulai kasus baru",
+          "detail": "Buka halaman 3"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 46,
+      "page_type": "pembahasan",
+      "case_scope": "Bersama",
+      "title": "Pembahasan 1 dari 3",
+      "navigation": [
+        {
+          "target": 47,
+          "label": "Pembahasan berikutnya",
+          "detail": "Buka halaman 47"
+        },
+        {
+          "target": 40,
+          "label": "Kembali ke gerbang hasil",
+          "detail": "Buka halaman 40"
+        },
+        {
+          "target": 32,
+          "label": "Buka jejak kuis",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 47,
+      "page_type": "pembahasan",
+      "case_scope": "Bersama",
+      "title": "Pembahasan 2 dari 3",
+      "navigation": [
+        {
+          "target": 48,
+          "label": "Pembahasan berikutnya",
+          "detail": "Buka halaman 48"
+        },
+        {
+          "target": 40,
+          "label": "Kembali ke gerbang hasil",
+          "detail": "Buka halaman 40"
+        },
+        {
+          "target": 32,
+          "label": "Buka jejak kuis",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    },
+    {
+      "page_number": 48,
+      "page_type": "pembahasan",
+      "case_scope": "Bersama",
+      "title": "Pembahasan 3 dari 3",
+      "navigation": [
+        {
+          "target": 40,
+          "label": "Kembali ke gerbang hasil",
+          "detail": "Buka halaman 40"
+        },
+        {
+          "target": 32,
+          "label": "Buka jejak kuis",
+          "detail": "Buka halaman 32"
+        }
+      ],
+      "ar_asset_id": ""
+    }
+  ]
+}
