@@ -67,14 +67,34 @@ if (carousel) {
     start();
 }
 
-// Interactive 3D Animation Showcase Tabs (AN01-AN08)
+// Interactive 3D Animation Showcase Tabs (AN01-AN08) with Inline Video Player
 const arTabs = [...document.querySelectorAll('[data-ar-tab]')];
 if (arTabs.length) {
+    const stage = document.querySelector('[data-ar-stage]');
+    const videoFrame = document.querySelector('[data-ar-video-frame]');
     const preview = document.querySelector('[data-ar-preview]');
+    const toggleModeBtn = document.querySelector('[data-ar-toggle-mode]');
     const badgeId = document.querySelector('[data-ar-badge-id]');
     const badgeMode = document.querySelector('[data-ar-badge-mode]');
     const heading = document.querySelector('[data-ar-heading]');
     const copy = document.querySelector('[data-ar-copy]');
+    let showingVideo = true;
+
+    const syncStageMode = () => {
+        if (videoFrame) videoFrame.hidden = !showingVideo;
+        if (preview) preview.hidden = showingVideo;
+        if (stage) stage.classList.toggle('is-video', showingVideo);
+        if (toggleModeBtn) {
+            toggleModeBtn.textContent = showingVideo ? 'Lihat pratinjau gambar' : 'Putar video 3D';
+        }
+    };
+
+    if (toggleModeBtn) {
+        toggleModeBtn.addEventListener('click', () => {
+            showingVideo = !showingVideo;
+            syncStageMode();
+        });
+    }
 
     arTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -82,6 +102,10 @@ if (arTabs.length) {
                 t.classList.toggle('is-active', t === tab);
                 t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
             });
+            if (videoFrame && tab.dataset.arVideo) {
+                videoFrame.src = tab.dataset.arVideo;
+                videoFrame.title = `Video Animasi 3D ${tab.dataset.arId} — ${tab.dataset.arTitle}`;
+            }
             if (preview && tab.dataset.arImg) {
                 preview.style.opacity = '0.35';
                 preview.src = tab.dataset.arImg;
@@ -94,22 +118,4 @@ if (arTabs.length) {
             if (copy) copy.textContent = tab.dataset.arDesc || '';
         });
     });
-}
-
-// Lazy-loaded Google Drive 3D Video Folder Embed
-const gdrivePanel = document.querySelector('[data-gdrive-panel]');
-if (gdrivePanel) {
-    const iframe = gdrivePanel.querySelector('iframe[data-gdrive-src]');
-    for (const btn of document.querySelectorAll('[data-toggle-gdrive]')) {
-        btn.addEventListener('click', () => {
-            const opening = gdrivePanel.hidden;
-            gdrivePanel.hidden = !opening;
-            if (opening && iframe && !iframe.src) {
-                iframe.src = iframe.dataset.gdriveSrc;
-            }
-            if (opening) {
-                gdrivePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        });
-    }
 }

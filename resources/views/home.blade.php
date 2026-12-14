@@ -13,18 +13,17 @@
     ];
 
     $arShowcase = [
-        ['id' => 'AN01', 'page' => 'Hlm. 5 · Q01',       'title' => 'Luka Pembuluh & Aliran Awal',       'mode' => 'Observasi',            'img' => 'images/ar/an01.png', 'desc' => 'Penampang dinding pembuluh darah dengan celah luka endotel dan aliran eritrosit sebelum sumbat terbentuk.'],
-        ['id' => 'AN02', 'page' => 'Hlm. 11 · Q16',      'title' => 'Kontak Awal Trombosit',             'mode' => 'Observasi',            'img' => 'images/ar/an02.png', 'desc' => 'Pengamatan antarmuka trombosit pada kolagen subendotel tanpa membocorkan jembatan vWF sebelum ulasan.'],
-        ['id' => 'AN03', 'page' => 'Hlm. 7 · Q10',       'title' => 'Aktivasi Permukaan Kontak',         'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an03.png', 'desc' => 'Token faktor kontak mendekati permukaan uji (Pra 1–84) lalu berubah aktif secara berurutan pada mode Ulasan.'],
-        ['id' => 'AN04', 'page' => 'Hlm. 9 · Q12',       'title' => 'Sinyal Faktor Jaringan di Membran', 'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an04.png', 'desc' => 'Faktor jaringan (TF) tertanam pada dwilapis membran menanti pasangan VIIa saat ulasan dibuka.'],
-        ['id' => 'AN05', 'page' => 'Hlm. 19 · Q07',      'title' => 'Dua Jalur, Satu Titik Temu',        'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an05.png', 'desc' => 'Pertemuan kompleks IXa–VIIIa dan TF–VIIa menuju aktivasi faktor X → Xa pada jalur bersama.'],
-        ['id' => 'AN06', 'page' => 'Hlm. 21 · Q09',      'title' => 'Perakitan Kompleks Protrombinase',  'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an06.png', 'desc' => 'Xa, kofaktor Va, dan ion Ca²⁺ merakit kompleks di permukaan membran untuk mengubah protrombin menjadi trombin.'],
-        ['id' => 'AN07', 'page' => 'Hlm. 25 & 37 · Q08', 'title' => 'Pembentukan & Ikatan Silang Fibrin','mode' => 'Netral & Materi',      'img' => 'images/ar/an07.png', 'desc' => 'Versi jaring netral untuk kuis h. 25, dan tahap stabilisasi ikatan silang oleh faktor XIIIa di h. 37.'],
-        ['id' => 'AN08', 'page' => 'Hlm. 39 → 38',       'title' => 'Fibrinolisis & Penguraian Bekuan',  'mode' => 'Materi Glosarium',     'img' => 'images/ar/an08.png', 'desc' => 'Bidang irisan transparan membandingkan jaring fibrin utuh dan jaring yang diuraikan plasmin.'],
+        ['id' => 'AN01', 'page' => 'Hlm. 5 · Q01',       'title' => 'Luka Pembuluh & Aliran Awal',       'mode' => 'Observasi',            'img' => 'images/ar/an01.png', 'drive_id' => '16MjKfMCqD5OcTtX3xZhdTVcvIxNwQTYh', 'desc' => 'Penampang dinding pembuluh darah dengan celah luka endotel dan aliran eritrosit sebelum sumbat terbentuk.'],
+        ['id' => 'AN02', 'page' => 'Hlm. 11 · Q16',      'title' => 'Kontak Awal Trombosit',             'mode' => 'Observasi',            'img' => 'images/ar/an02.png', 'drive_id' => '1TUzJw7XBEq_ySCiMpMGARlccKpND89_b', 'desc' => 'Pengamatan antarmuka trombosit pada kolagen subendotel tanpa membocorkan jembatan vWF sebelum ulasan.'],
+        ['id' => 'AN03', 'page' => 'Hlm. 7 · Q10',       'title' => 'Aktivasi Permukaan Kontak',         'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an03.png', 'drive_id' => '1Bvv5D66V9y-wUgq0rR0ddffp2_HcxNLk', 'desc' => 'Token faktor kontak mendekati permukaan uji (Pra 1–84) lalu berubah aktif secara berurutan pada mode Ulasan.'],
+        ['id' => 'AN04', 'page' => 'Hlm. 9 · Q12',       'title' => 'Sinyal Faktor Jaringan di Membran', 'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an04.png', 'drive_id' => '1h-xynaHGwhYNnMxpk6LMgW6dyj-WKJD0', 'desc' => 'Faktor jaringan (TF) tertanam pada dwilapis membran menanti pasangan VIIa saat ulasan dibuka.'],
+        ['id' => 'AN05', 'page' => 'Hlm. 19 · Q07',      'title' => 'Dua Jalur, Satu Titik Temu',        'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an05.png', 'drive_id' => '15N-5wDbfvy0yckOz9Bz2EsTdGb0hkSmB', 'desc' => 'Pertemuan kompleks IXa–VIIIa dan TF–VIIa menuju aktivasi faktor X → Xa pada jalur bersama.'],
+        ['id' => 'AN06', 'page' => 'Hlm. 21 · Q09',      'title' => 'Perakitan Kompleks Protrombinase',  'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an06.png', 'drive_id' => '1oy0M-YoKxmy0c34anstAQ2TjtBvtl1aC', 'desc' => 'Xa, kofaktor Va, dan ion Ca²⁺ merakit kompleks di permukaan membran untuk mengubah protrombin menjadi trombin.'],
+        ['id' => 'AN07', 'page' => 'Hlm. 25 & 37 · Q08', 'title' => 'Pembentukan & Ikatan Silang Fibrin','mode' => 'Netral & Materi',      'img' => 'images/ar/an07.png', 'drive_id' => '1DYsSDeIgrUya-9m0DQMtSwlogaJ6tIej', 'desc' => 'Versi jaring netral untuk kuis h. 25, dan tahap stabilisasi ikatan silang oleh faktor XIIIa di h. 37.'],
+        ['id' => 'AN08', 'page' => 'Hlm. 39 → 38',       'title' => 'Fibrinolisis & Penguraian Bekuan',  'mode' => 'Materi Glosarium',     'img' => 'images/ar/an08.png', 'drive_id' => '1uNo13WMbZixO0fbiyaTIfUwaU7jzcDHW', 'desc' => 'Bidang irisan transparan membandingkan jaring fibrin utuh dan jaring yang diuraikan plasmin.'],
     ];
 
     $gdriveFolder = 'https://drive.google.com/drive/folders/1saxScUUyMUs2frUAHWCLRaMcys6NfvEl?usp=sharing';
-    $gdriveEmbed  = 'https://drive.google.com/embeddedfolderview?id=1saxScUUyMUs2frUAHWCLRaMcys6NfvEl#grid';
 @endphp
 
 <section class="home-hero">
@@ -105,16 +104,16 @@
     </article>
 </section>
 
-{{-- Interactive 3D Animation Showcase + Google Drive Video --}}
-<section id="animasi-3d" class="panel showcase-section" aria-label="Pratinjau Animasi 3D">
+{{-- Interactive 3D Animation Showcase + Inline Google Drive Video Player --}}
+<section id="animasi-3d" class="panel showcase-section" aria-label="Pemutar Animasi 3D">
     <div class="split">
         <div class="page-title">
             <p class="eyebrow">Aset 3D Hemostasis · AN01–AN08</p>
             <h2>Animasi 3D Interaktif</h2>
-            <p>Pilih tahap di bawah untuk melihat lembar pratinjau 3D atau putar video lengkap dari Google Drive.</p>
+            <p>Pilih tahap di bawah untuk memutar video animasi 3D langsung di halaman ini.</p>
         </div>
         <div class="actions">
-            <button type="button" class="button primary small" data-toggle-gdrive>Tonton Video 3D (Google Drive)</button>
+            <button type="button" class="button small" data-ar-toggle-mode>Lihat pratinjau gambar</button>
             <a href="{{ $gdriveFolder }}" target="_blank" rel="noopener noreferrer" class="button small">Buka Folder Drive &nearr;</a>
         </div>
     </div>
@@ -131,7 +130,8 @@
                     data-ar-title="{{ $ar['title'] }}"
                     data-ar-mode="{{ $ar['mode'] }}"
                     data-ar-desc="{{ $ar['desc'] }}"
-                    data-ar-img="{{ asset($ar['img']) }}">
+                    data-ar-img="{{ asset($ar['img']) }}"
+                    data-ar-video="https://drive.google.com/file/d/{{ $ar['drive_id'] }}/preview">
                 <strong>{{ $ar['id'] }}</strong>
                 <span>{{ $ar['page'] }}</span>
             </button>
@@ -139,8 +139,17 @@
     </div>
 
     <div class="ar-stage-card">
-        <div class="ar-stage-visual">
-            <img src="{{ asset($arShowcase[0]['img']) }}" alt="{{ $arShowcase[0]['id'] }} — {{ $arShowcase[0]['title'] }}" data-ar-preview>
+        <div class="ar-stage-visual is-video" data-ar-stage>
+            <iframe src="https://drive.google.com/file/d/{{ $arShowcase[0]['drive_id'] }}/preview"
+                    title="Video Animasi 3D {{ $arShowcase[0]['id'] }} — {{ $arShowcase[0]['title'] }}"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                    loading="lazy"
+                    data-ar-video-frame></iframe>
+            <img src="{{ asset($arShowcase[0]['img']) }}"
+                 alt="{{ $arShowcase[0]['id'] }} — {{ $arShowcase[0]['title'] }}"
+                 data-ar-preview
+                 hidden>
         </div>
         <div class="ar-stage-info">
             <div class="ar-meta-row">
@@ -150,16 +159,6 @@
             <h3 data-ar-heading>{{ $arShowcase[0]['title'] }}</h3>
             <p class="muted" data-ar-copy>{{ $arShowcase[0]['desc'] }}</p>
             <p class="ar-hint"><small>Pada aplikasi Unity, animasi kuis memutar tahap <strong>Pra</strong> terlebih dahulu dan baru membuka tahap <strong>Ulasan</strong> sesudah pilihan dikunci.</small></p>
-        </div>
-    </div>
-
-    <div class="gdrive-panel" data-gdrive-panel hidden>
-        <div class="split gdrive-bar">
-            <small><strong>Pemutar Video Google Drive</strong> — Streaming langsung dari Drive agar server VPS tetap ringan.</small>
-            <button type="button" class="button small" data-toggle-gdrive>Tutup pemutar</button>
-        </div>
-        <div class="gdrive-frame-wrap">
-            <iframe title="Folder Video Animasi 3D Molecular Seal" data-gdrive-src="{{ $gdriveEmbed }}" loading="lazy" allowfullscreen></iframe>
         </div>
     </div>
 </section>
