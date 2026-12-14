@@ -2233,6 +2233,623 @@
         "followRedirects": false,
         "disableCookies": true
       }
+    },
+    {
+      "name": "CRUD /api/classes & leave",
+      "description": "Demo mandiri CRUD /api/classes (guru) + DELETE /api/classes/{classroom}/leave (siswa) memakai Bearer token, tanpa cookie sesi. Membuat kelas demo, mengganti nama & memutar kode, siswa bergabung lalu keluar, guru menghapus kelas, lalu token dicabut. Konflik 409 (kelas masih punya tugas) diuji di PHPUnit karena butuh edisi terbit assignable.",
+      "item": [
+        {
+          "name": "API token guru",
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:8786/api/token",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"teacher@ms60.test\",\"password\":\"Dummy-MS60-Only!\",\"device\":\"postman-ms60-teacher\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "const body=pm.response.json().data;",
+                  "pm.collectionVariables.set(\"api_teacher\",body.token);",
+                  "pm.test(\"Token guru\",()=>{pm.expect(body.role).to.eql(\"teacher\");pm.expect(body.token.length>10).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API buat kelas",
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:8786/api/classes",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Kelas Demo API MS60\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "const body=pm.response.json().data;",
+                  "pm.collectionVariables.set(\"class_id\",String(body.id));",
+                  "pm.collectionVariables.set(\"class_code\",body.code);",
+                  "pm.test(\"Kelas dibuat\",()=>{pm.expect(body.name).to.eql(\"Kelas Demo API MS60\");pm.expect(/^MS-[A-Z0-9]{12}$/.test(body.code)).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API daftar kelas guru",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const rows=pm.response.json().data;",
+                  "const id=pm.collectionVariables.get(\"class_id\");",
+                  "pm.test(\"Kelas ada di daftar guru\",()=>{pm.expect(Array.isArray(rows)).to.eql(true);pm.expect(rows.some(r=>String(r.id)===String(id))).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API detail kelas",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes/{{class_id}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const body=pm.response.json().data;",
+                  "pm.test(\"Detail kelas\",()=>{pm.expect(String(body.id)).to.eql(pm.collectionVariables.get(\"class_id\"));pm.expect(body.code).to.eql(pm.collectionVariables.get(\"class_code\"));pm.expect(body.students_count).to.eql(0);pm.expect(body.assignments_count).to.eql(0);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API ubah kelas dan rotasi kode",
+          "request": {
+            "method": "PUT",
+            "url": "http://127.0.0.1:8786/api/classes/{{class_id}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Kelas Demo API MS60 Revisi\",\"rotate_code\":true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const body=pm.response.json().data;",
+                  "const lama=pm.collectionVariables.get(\"class_code\");",
+                  "pm.collectionVariables.set(\"class_code\",body.code);",
+                  "pm.test(\"Nama dan kode berubah\",()=>{pm.expect(body.name).to.eql(\"Kelas Demo API MS60 Revisi\");pm.expect(body.code===lama).to.eql(false);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API token siswa",
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:8786/api/token",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"student@ms60.test\",\"password\":\"Dummy-MS60-Only!\",\"device\":\"postman-ms60-student\",\"client\":\"unity_student\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "const body=pm.response.json().data;",
+                  "pm.collectionVariables.set(\"api_student\",body.token);",
+                  "pm.test(\"Token siswa\",()=>{pm.expect(body.role).to.eql(\"student\");pm.expect(body.token.length>10).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API siswa gabung kelas",
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:8786/api/classes/join",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"{{class_code}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const body=pm.response.json().data;",
+                  "pm.test(\"Siswa bergabung\",()=>{pm.expect(String(body.id)).to.eql(pm.collectionVariables.get(\"class_id\"));pm.expect(body.name).to.eql(\"Kelas Demo API MS60 Revisi\");});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API daftar kelas siswa",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const rows=pm.response.json().data;",
+                  "const id=pm.collectionVariables.get(\"class_id\");",
+                  "pm.test(\"Kelas terlihat oleh siswa\",()=>{pm.expect(rows.some(r=>String(r.id)===String(id))).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API siswa baca detail kelas ditolak",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes/{{class_id}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API siswa buat kelas ditolak",
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:8786/api/classes",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Kelas Liar\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API siswa keluar kelas (leave)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:8786/api/classes/{{class_id}}/leave",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API daftar kelas siswa setelah keluar",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "const rows=pm.response.json().data;",
+                  "const id=pm.collectionVariables.get(\"class_id\");",
+                  "pm.test(\"Kelas hilang dari daftar siswa\",()=>{pm.expect(rows.some(r=>String(r.id)===String(id))).to.eql(false);});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API hapus kelas",
+          "request": {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:8786/api/classes/{{class_id}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API detail kelas terhapus",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes/{{class_id}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API cabut token guru",
+          "request": {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:8786/api/token",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API token guru dicabut ditolak",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8786/api/classes",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_teacher}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        },
+        {
+          "name": "API cabut token siswa",
+          "request": {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:8786/api/token",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_student}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false,
+            "disableCookies": true
+          }
+        }
+      ]
     }
   ]
 }

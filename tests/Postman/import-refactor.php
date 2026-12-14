@@ -7,6 +7,7 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 
 require __DIR__.'/../../vendor/autoload.php';
+require __DIR__.'/manifest-contract.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 
@@ -19,6 +20,7 @@ $source = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ER
 if ($source['issues']) {
     throw new RuntimeException('Impor dihentikan. Tinjau issues dalam hasil ekstraksi sebelum memuat ke Laravel.');
 }
+assert_manifest_contract($source);
 
 DB::transaction(function () use ($source): void {
     $edition = BookVersion::firstOrCreate(['slug' => 'ms60-refactor-navigasi'], [
@@ -41,7 +43,7 @@ DB::transaction(function () use ($source): void {
         $catalog['drafts'][$key] = app(CatalogDraft::class)->validate($draft, $edition);
         PublicCatalogCase::create(['case_key' => $key, 'book_version_id' => $edition->id]);
         $catalog['imported_cases'][$key] = true;
-        echo "Impor {$key}: ".count($draft['pages'])." halaman.\n";
+        echo "Impor {$key}: ".count($draft['pages'])." halaman, 9 penempatan AR.\n";
     }
     $edition->update(['catalog' => $catalog]);
 });

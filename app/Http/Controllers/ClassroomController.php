@@ -163,6 +163,73 @@ class ClassroomController extends Controller
         return response()->json(['data' => $assignments]);
     }
 
+    public function apiIndex(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        if ($user->role === 'teacher') {
+            $classes = Classroom::where('teacher_id', $user->id)
+                ->withCount(['students', 'assignments'])
+                ->orderBy('name')
+                ->get();
+
+            return response()->json(['data' => $classes]);
+        }
+        abort_unless($user->role === 'student', 403);
+        $classes = $user->classrooms()
+            ->select('classes.id', 'classes.name', 'classes.code')
+            ->withCount('assignments')
+            ->orderBy('classes.name')
+            ->get();
+
+        return response()->json(['data' => $classes]);
+    }
+
+    public function apiShow(Request $request, Classroom $classroom): JsonResponse
+    {
+        $this->owner($request->user(), $classroom);
+        $classroom->loadCount(['students', 'assignments'])->load('assignments');
+
+        return response()->json(['data' => $classroom]);
+    }
+
+    public function apiUpdate(Request $request, Classroom $classroom): JsonResponse
+    {
+        $this->owner($request->user(), $classroom);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'rotate_code' => ['sometimes', 'boolean'],
+        ]);
+        $updates = ['name' => $data['name']];
+        if (!empty($data['rotate_code'])) {
+            $updates['code'] = $this->code();
+        }
+        $classroom->update($updates);
+
+        return response()->json(['data' => $classroom->fresh()]);
+    }
+
+    public function apiDestroy(Request $request, Classroom $classroom): JsonResponse
+    {
+        $this->owner($request->user(), $classroom);
+        if ($classroom->assignments()->exists()) {
+            return response()->json([
+                'message' => 'Kelas yang masih memiliki tugas tidak dapat dihapus.',
+            ], 409);
+        }
+        $classroom->delete();
+
+        return response()->json(null, 204);
+    }
+
+    public function leave(Request $request, Classroom $classroom): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user->role === 'student', 403);
+        $user->classrooms()->detach($classroom->id);
+
+        return response()->json(null, 204);
+    }
+
     private function owner(User $user, Classroom $classroom): void
     {
         abort_unless($user->role === 'teacher' && $classroom->teacher_id === $user->id, 403);

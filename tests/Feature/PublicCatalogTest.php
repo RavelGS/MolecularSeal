@@ -65,4 +65,44 @@ class PublicCatalogTest extends TestCase
         $this->getJson($url)->assertNotFound();
         $this->get($url.'/pages/start/image')->assertNotFound();
     }
+
+    public function test_catalog_manifest_supports_local_image_key_and_dual_ar_placements(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'editor']));
+        $quiz = [
+            'id' => 'Q08', 'title' => 'Jaring Stabil', 'intro' => '', 'question' => 'Pilih?', 'hint' => 'Lihat',
+            'correct_option_id' => 'a', 'options' => [
+                ['id' => 'a', 'label' => 'A', 'text' => 'Benar', 'next_page_id' => 'p37'],
+                ['id' => 'b', 'label' => 'B', 'text' => 'Salah', 'next_page_id' => 'p37'],
+            ],
+        ];
+        $draft = [
+            'title' => 'Kasus Manifest AR', 'synopsis' => 'Uji manifest lokal', 'entry_page_id' => 'p25',
+            'pages' => [
+                [
+                    'id' => 'p25', 'number' => 25, 'label' => 'HALAMAN 25', 'kind' => 'quiz', 'title' => 'Jaring',
+                    'body' => 'Amati jaring netral.', 'ar_reference' => null, 'marker_page' => null,
+                    'image_key' => 'p25',
+                    'ar' => ['placement_id' => 'ar_p25_netral', 'asset_id' => 'AN07', 'mode' => 'neutral', 'vuforia_db' => null, 'vuforia_target' => null],
+                    'links' => [], 'quizzes' => [$quiz],
+                ],
+                [
+                    'id' => 'p37', 'number' => 37, 'label' => 'HALAMAN 37', 'kind' => 'ending', 'title' => 'Fibrin',
+                    'body' => 'Ikatan silang XIIIa.', 'ar_reference' => null, 'marker_page' => null,
+                    'image_key' => 'p37',
+                    'ar' => ['placement_id' => 'ar_p37_pembentukan', 'asset_id' => 'AN07', 'mode' => 'material', 'vuforia_db' => null, 'vuforia_target' => null],
+                    'links' => [], 'quizzes' => [],
+                ],
+            ],
+        ];
+        $this->postJson('/latihan', ['case_key' => 'manifest-ar', 'edition' => 'ms60-local', 'draft' => $draft])->assertCreated();
+        $this->postJson('/latihan/manifest-ar/terbit', ['public_practice' => true])->assertOk()->assertJsonPath('revision', 1);
+        $this->getJson('/api/catalog/v1/cases/manifest-ar/revisions/1')
+            ->assertOk()
+            ->assertJsonPath('data.pages.0.image_key', 'p25')
+            ->assertJsonPath('data.pages.0.ar.placement_id', 'ar_p25_netral')
+            ->assertJsonPath('data.pages.0.ar.mode', 'neutral')
+            ->assertJsonPath('data.pages.1.ar.placement_id', 'ar_p37_pembentukan')
+            ->assertJsonPath('data.pages.1.ar.asset_id', 'AN07');
+    }
 }

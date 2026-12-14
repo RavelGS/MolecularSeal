@@ -42,9 +42,14 @@ try {
     foreach ($draft['pages'] as $i => $page) {
         $assert($payload['pages'][$i] == ($page + ['image' => null]), "Content differs on {$page['id']}");
     }
+    $assert(array_column($payload['pages'], 'image_key') === array_column($draft['pages'], 'image_key')
+        && count($draft['pages']) === 58, 'image_key 58 halaman berbeda dari hasil ekstraksi');
+    $placements = array_values(array_filter(array_column($payload['pages'], 'ar')));
+    $assert(count($placements) === 9 && count(array_unique(array_column($placements, 'placement_id'))) === 9,
+        'Penempatan AR ganda atau tidak lengkap pada paket');
     $assert($payload['title'] === $draft['title'] && $payload['synopsis'] === $draft['synopsis']
         && $payload['entry_page_id'] === $draft['entry_page_id'], 'Case metadata differs');
-    echo "HTTP kernel: 58 pages, all quiz fields and routes equal PPTX extraction.\n";
+    echo "HTTP kernel: 58 pages, 58 image_key, 9 AR placements, all quiz fields and routes equal PPTX extraction.\n";
 } finally {
     PublicCatalogCase::whereKey($record->id)->update(['published_revision_id' => null]);
     unset($catalog['drafts'][$copy]);

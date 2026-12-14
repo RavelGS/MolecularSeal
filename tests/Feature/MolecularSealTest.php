@@ -111,26 +111,67 @@ class MolecularSealTest extends TestCase
         ]);
         Sanctum::actingAs($student);
         $url = "/api/assignments/{$assignment->id}";
-        $this->postJson("$url/attempts")->assertForbidden();
+        // Legacy step-by-step API routes removed (Unity uses /sync; Web uses /sesi)
+        $this->postJson("$url/attempts")->assertNotFound();
         $this->postJson('/api/classes/join', ['code' => 'ms-test'])->assertOk();
         $this->postJson('/api/classes/join', ['code' => 'MS-TEST'])->assertOk();
-        $id = $this->postJson("$url/attempts")->assertCreated()->json('data.sessionId');
-        $this->postJson("$url/attempts")->assertOk()->assertJsonPath('data.sessionId', $id);
-        $session = "/api/attempts/$id";
-        $this->postJson("$session/submit")->assertUnprocessable();
-        $this->postJson("$session/answers", ['quiz_id' => 'Q01', 'choice' => 'A'])->assertOk()->assertJsonPath('data.first_choice', 'A');
-        $this->postJson("$session/answers", ['quiz_id' => 'Q01', 'choice' => 'B'])->assertOk()->assertJsonPath('data.first_choice', 'A');
+        $this->assertDatabaseCount('class_memberships', 1);
+
+        // Verify Web /sesi flow keeps first-answer lock & single result intact
+        $this->actingAs($student)->post(route('attempt.start', $assignment))->assertRedirect();
+        $attempt = $assignment->attempts()->firstOrFail();
+        $this->actingAs($student)->post(route('attempt.answer', $attempt), ['quiz_id' => 'Q01', 'choice' => 'A'])->assertRedirect();
+        $this->actingAs($student)->post(route('attempt.answer', $attempt), ['quiz_id' => 'Q01', 'choice' => 'B'])->assertRedirect();
         $answers = app(Assessment::class)->required($assignment)->pluck('correct_answer', 'quiz_id')->all();
-        $saved = $this->postJson("$session/submit", ['answers' => $answers])
-            ->assertOk()->assertJsonPath('data.score', 90)->assertJsonPath('data.ending', 'good')->json('data');
-        $this->postJson("$session/submit", ['answers' => ['Q01' => 'C']])->assertOk()->assertJsonPath('data', $saved);
+        $this->actingAs($student)->post(route('attempt.submit', $attempt), ['answers' => $answers])->assertRedirect();
+        $this->assertSame(90, $attempt->fresh()->score);
+        $this->assertSame('good', $attempt->fresh()->ending);
         $this->assertDatabaseCount('attempt_answers', 10);
         $this->assertDatabaseCount('attempts', 1);
-        $this->assertDatabaseCount('class_memberships', 1);
+
         Sanctum::actingAs($outsider);
         $this->getJson("$url/results")->assertForbidden();
         Sanctum::actingAs($teacher);
         $this->getJson("$url/results")->assertOk()->assertJsonPath('data.students.0.score', 90);
+    }
+
+    public function test_classroom_rest_api_crud_and_student_leave_class(): void
+    {
+        $teacher = User::factory()->create(['role' => 'teacher']);
+        $otherTeacher = User::factory()->create(['role' => 'teacher']);
+        $student = User::factory()->create(['role' => 'student']);
+
+        // Teacher REST API CRUD on /api/classes
+        Sanctum::actingAs($teacher);
+        $this->postJson('/api/classes', ['name' => ''])->assertUnprocessable();
+        $created = $this->postJson('/api/classes', ['name' => 'XII IPA 1'])->assertCreated()->json('data');
+        $id = $created['id'];
+        $code = $created['code'];
+
+        $this->getJson('/api/classes')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.name', 'XII IPA 1');
+        $this->getJson("/api/classes/{$id}")->assertOk()->assertJsonPath('data.code', $code);
+        $this->putJson("/api/classes/{$id}", ['name' => 'XII IPA 1 Revisi', 'rotate_code' => true])
+            ->assertOk()->assertJsonPath('data.name', 'XII IPA 1 Revisi');
+        $newCode = Classroom::findOrFail($id)->code;
+        $this->assertNotSame($code, $newCode);
+
+        // Other teacher cannot view/update/delete
+        Sanctum::actingAs($otherTeacher);
+        $this->getJson("/api/classes/{$id}")->assertForbidden();
+        $this->putJson("/api/classes/{$id}", ['name' => 'Hack'])->assertForbidden();
+        $this->deleteJson("/api/classes/{$id}")->assertForbidden();
+
+        // Student joins, lists, and leaves class
+        Sanctum::actingAs($student);
+        $this->postJson('/api/classes/join', ['code' => $newCode])->assertOk();
+        $this->getJson('/api/classes')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $id);
+        $this->deleteJson("/api/classes/{$id}/leave")->assertNoContent();
+        $this->getJson('/api/classes')->assertOk()->assertJsonCount(0, 'data');
+
+        // Teacher deletes empty class
+        Sanctum::actingAs($teacher);
+        $this->deleteJson("/api/classes/{$id}")->assertNoContent();
+        $this->assertDatabaseMissing('classes', ['id' => $id]);
     }
 
     public function test_guest_token_only_opens_its_class_and_replays_the_same_teacher_result(): void
