@@ -119,3 +119,59 @@ if (arTabs.length) {
         });
     });
 }
+
+// Botanical Hemostasis Scroll Parallax & 4-Stage Indicator
+const parallaxLayers = [...document.querySelectorAll('.vascular-backdrop [data-parallax]')];
+const stageRail = document.querySelector('[data-stage-rail]');
+const stageNodes = stageRail ? [...stageRail.querySelectorAll('.stage-node')] : [];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ((parallaxLayers.length || stageNodes.length) && !reducedMotion) {
+    let ticking = false;
+    const updateScrollEffects = () => {
+        const y = window.scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, y / max));
+        for (const layer of parallaxLayers) {
+            const speed = parseFloat(layer.dataset.parallax) || 0.2;
+            const maxShiftVh = layer.classList.contains('v-wall') ? 10 : speed * 58;
+            layer.style.transform = `translate3d(0, ${-(ratio * maxShiftVh).toFixed(2)}vh, 0)`;
+        }
+        if (stageRail && stageNodes.length) {
+            stageRail.hidden = max < 180;
+            if (max >= 180) {
+                const activeIdx = Math.floor(Math.min(0.999, ratio) * stageNodes.length);
+                stageNodes.forEach((node, idx) => node.classList.toggle('is-active', idx === activeIdx));
+            }
+        }
+        ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateScrollEffects);
+            ticking = true;
+        }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollEffects, { passive: true });
+    updateScrollEffects();
+}
+
+// Stylized E-book Page Grid Dropdown with AR Markers
+for (const selectBox of document.querySelectorAll('[data-grid-select]')) {
+    const trigger = selectBox.querySelector('[data-grid-trigger]');
+    if (!trigger) continue;
+    const setOpen = (open) => {
+        selectBox.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    trigger.addEventListener('click', () => setOpen(!selectBox.classList.contains('is-open')));
+    document.addEventListener('click', (event) => {
+        if (!selectBox.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && selectBox.classList.contains('is-open')) {
+            setOpen(false);
+            trigger.focus();
+        }
+    });
+}
