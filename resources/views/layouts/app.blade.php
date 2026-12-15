@@ -149,7 +149,7 @@
             </div>
             <div>
                 <strong>Molecular Seal</strong>
-                <p>Buku cerita-kuis interaktif &amp; portal pembelajaran hemostasis · Telkom University</p>
+                <p>Buku cerita-kuis interaktif &amp; portal hemostasis</p>
             </div>
         </div>
         <div class="footer-meta">

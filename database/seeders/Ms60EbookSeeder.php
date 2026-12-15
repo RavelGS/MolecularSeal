@@ -43,15 +43,43 @@ class Ms60EbookSeeder extends Seeder
             $pages[$i] += ['width' => $info[0], 'height' => $info[1], 'image_path' => $path, 'frame' => [0, 0, 1, 1]];
         }
 
-        DB::transaction(function () use ($pages): void {
-            $edition = BookVersion::firstOrCreate(['slug' => BookVersion::MS60_EBOOK], [
-                'title' => 'MS60 · Refactor Navigasi', 'status' => 'published',
-                'assignable' => false,
-                'catalog' => ['reader_entry' => 0, 'source' => 'Molecular Seal MS60 - Refactor Navigasi.pptx'],
+        $catalog = json_decode(file_get_contents(resource_path('book/catalog.json')), true, flags: JSON_THROW_ON_ERROR);
+        $baseRouting = collect($catalog['routing_pages'] ?? [])->keyBy('page_number');
+        $routing60 = [];
+        foreach ($pages as $page) {
+            $num = $page['number'];
+            $base = $baseRouting->get($num);
+            $pageType = match (true) {
+                in_array($num, [41, 42, 43, 52], true) => 'ending',
+                in_array($num, [46, 47, 48], true) => 'pembahasan',
+                $base !== null => $base['page_type'],
+                default => 'adegan',
+            };
+            $routing60[] = [
+                'page_number' => $num,
+                'page_type' => $pageType,
+                'case_scope' => $base['case_scope'] ?? 'Bersama',
+                'title' => $page['title'],
+                'navigation' => array_map(fn (array $link): array => [
+                    'target' => $link[0],
+                    'label' => $link[1],
+                    'detail' => "Buka halaman {$link[0]}",
+                ], $page['links']),
+                'ar_asset_id' => $base['ar_asset_id'] ?? '',
+            ];
+        }
+        $catalog['content_version'] = BookVersion::MS60_EBOOK;
+        $catalog['reader_entry'] = 0;
+        $catalog['source'] = 'Molecular Seal MS60 - Refactor Navigasi.pptx';
+        $catalog['routing_pages'] = $routing60;
+
+        DB::transaction(function () use ($pages, $catalog): void {
+            $edition = BookVersion::updateOrCreate(['slug' => BookVersion::MS60_EBOOK], [
+                'title' => 'MS60 · Refactor Navigasi',
+                'status' => 'published',
+                'assignable' => true,
+                'catalog' => $catalog,
             ]);
-            if ($edition->assignable || $edition->status !== 'published') {
-                throw new RuntimeException('Identitas edisi e-book sudah dipakai oleh edisi lain.');
-            }
             foreach ($pages as $page) {
                 $edition->pages()->updateOrCreate(['number' => $page['number']], $page);
             }
