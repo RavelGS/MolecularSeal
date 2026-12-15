@@ -3,7 +3,7 @@
 @endphp
 <figure class="book-sheet" aria-label="{{ $page->number === 0 ? 'Sampul' : 'Halaman '.$page->number }} · {{ $page->title }}"
     style="aspect-ratio: {{ $page->width * $width }} / {{ $page->height * $height }}">
-    <img src="{{ route('book.image', [$version, $page->number]) }}" alt="{{ $page->number === 0 ? 'Sampul' : 'Halaman '.$page->number }}. {{ $page->title }}"
+    <img src="{{ route('book.image', [$version, $page->number]) }}?v={{ $page->updated_at?->timestamp ?? 1 }}" alt="{{ $page->number === 0 ? 'Sampul' : 'Halaman '.$page->number }}. {{ $page->title }}"
         draggable="false" style="width:{{ 100 / $width }}%;left:{{ -100 * $left / $width }}%;top:{{ -100 * $top / $height }}%">
     @foreach($hotspots as [$destination, $label, $x, $y, $w, $h])
         @php
