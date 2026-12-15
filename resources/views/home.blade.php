@@ -34,7 +34,7 @@
         <div class="actions">
             <a href="{{ route('book.index') }}" class="button primary">Buka e-book</a>
             <a href="{{ auth()->check() ? route('portal') : route('login') }}" class="button">Masuk ruang kelas</a>
-            <a href="#animasi-3d" class="button ghost">Lihat animasi 3D</a>
+            <a href="{{ route('app.show') }}" class="button ghost">Unduh App AR</a>
         </div>
     </div>
 
@@ -51,7 +51,7 @@
                        data-badge="{{ $p['badge'] }}"
                        title="Buka {{ $p['title'] }} di e-book">
                         <img src="{{ route('book.image', [$ebookSlug, $p['num']]) }}"
-                             alt="{{ $p['badge'] }} — {{ $p['title'] }}"
+                             alt="{{ $p['badge'] }} - {{ $p['title'] }}"
                              loading="{{ $idx === 0 ? 'eager' : 'lazy' }}">
                     </a>
                 @endforeach
@@ -85,22 +85,22 @@
     <article class="editorial-item">
         <span class="editorial-num">01</span>
         <h2>Buku Interaktif</h2>
-        <p>Baca MS60 Refactor Navigasi dan klik pilihan langsung pada halaman. Mulai dari sampul, lalu telusuri Seri A atau Seri B.</p>
+        <p>Baca 60 halaman buku cerita-kuis dan klik pilihan langsung di atas gambar. Mulai dari sampul, lalu ikuti alur Seri A atau Seri B.</p>
     </article>
     <article class="editorial-item">
         <span class="editorial-num">02</span>
         <h2>Kelas &amp; Tugas</h2>
-        <p>Pengajar membuat kelas dan penugasan per kasus. Mahasiswa atau tamu bergabung memakai kode kelas dengan nilai resmi dari server.</p>
+        <p>Pengajar bisa membuat kelas dan memberi tugas per kasus. Mahasiswa maupun tamu cukup masuk memakai kode kelas dengan penilaian resmi dari server.</p>
     </article>
     <article class="editorial-item">
         <span class="editorial-num">03</span>
         <h2>AR 3D Opsional</h2>
-        <p>Sembilan penempatan model 3D (AN01–AN08) di Unity dengan pemisahan pra-jawab &amp; ulasan agar kunci tidak bocor sebelum menjawab.</p>
+        <p>Sembilan model 3D (AN01-AN08) di aplikasi Unity memisahkan tahap sebelum dan sesudah menjawab agar kunci tidak bocor lebih awal.</p>
     </article>
     <article class="editorial-item">
         <span class="editorial-num">04</span>
-        <h2>Offline &amp; REST API</h2>
-        <p>Manifest kasus ringan berbasis ETag, aset lokal di build Unity, dan antrean sinkronisasi percobaan berbasis UUID saat koneksi pulih.</p>
+        <h2>Bisa Dipakai Offline</h2>
+        <p>Halaman buku dan latihan tetap bisa dibuka di aplikasi Unity saat tanpa sinyal. Jawaban tersimpan di perangkat dan otomatis terkirim saat koneksi kembali.</p>
     </article>
 </section>
 
@@ -141,13 +141,13 @@
     <div class="ar-stage-card">
         <div class="ar-stage-visual is-video" data-ar-stage>
             <iframe src="https://drive.google.com/file/d/{{ $arShowcase[0]['drive_id'] }}/preview"
-                    title="Video Animasi 3D {{ $arShowcase[0]['id'] }} — {{ $arShowcase[0]['title'] }}"
+                    title="Video Animasi 3D {{ $arShowcase[0]['id'] }} - {{ $arShowcase[0]['title'] }}"
                     allow="autoplay; fullscreen"
                     allowfullscreen
                     loading="lazy"
                     data-ar-video-frame></iframe>
             <img src="{{ asset($arShowcase[0]['img']) }}"
-                 alt="{{ $arShowcase[0]['id'] }} — {{ $arShowcase[0]['title'] }}"
+                 alt="{{ $arShowcase[0]['id'] }} - {{ $arShowcase[0]['title'] }}"
                  data-ar-preview
                  hidden>
         </div>
@@ -168,7 +168,7 @@
     <div class="page-title">
         <p class="eyebrow">Arsitektur Sistem</p>
         <h2>Tech Stack</h2>
-        <p>Kombinasi backend web, REST API terautentikasi, aplikasi mobile AR, dan produksi aset 3D/2D.</p>
+        <p>Perangkat dan teknologi yang dipakai untuk membangun portal web, aplikasi AR, serta aset 2D dan 3D.</p>
     </div>
     <div class="tech-grid">
         <div class="tech-group">

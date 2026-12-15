@@ -23,7 +23,7 @@
                 <tr data-row-status="{{ $row['status'] }}">
                     <th scope="row">{{ $row['name'] }} @if($row['guest']) <span class="badge">Tamu</span> @endif</th>
                     <td><span class="badge {{ $row['status'] === 'finished' ? 'done' : ($row['status'] === 'progress' ? 'working' : '') }}">{{ $statusLabels[$row['status']] }}</span></td>
-                    <td>{{ $row['score'] ?? '—' }}</td>
+                    <td>{{ $row['score'] ?? '-' }}</td>
                     <td>
                         @if($row['history'])
                             <details><summary>{{ count($row['history']) }} percobaan</summary>
@@ -47,7 +47,7 @@
                                     </section>
                                 @endforeach
                             </details>
-                        @else — @endif
+                        @else - @endif
                     </td>
                 </tr>
             @empty

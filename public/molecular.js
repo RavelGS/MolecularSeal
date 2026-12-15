@@ -1,16 +1,48 @@
-for (const select of document.querySelectorAll('[data-go]')) {
-    select.addEventListener('change', () => {
-        if (select.value) {
-            window.location.assign(select.value);
-        }
-    });
-}
+document.addEventListener('change', (event) => {
+    const select = event.target.closest('select[data-go]');
+    if (!select || !select.value) return;
+    if (select.closest('[data-async-reader]') && typeof window.__loadAsyncReader === 'function') {
+        window.__loadAsyncReader(select.value, true);
+    } else {
+        window.location.assign(select.value);
+    }
+});
 
-for (const button of document.querySelectorAll('[data-open-dialog]')) {
-    button.addEventListener('click', () => {
-        document.getElementById(button.dataset.openDialog).showModal();
-    });
-}
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-open-dialog]');
+    if (!button) return;
+    const dialog = document.getElementById(button.dataset.openDialog);
+    if (dialog) dialog.showModal();
+});
+
+document.addEventListener('submit', (event) => {
+    const form = event.target.closest('form[data-confirm]');
+    if (!form) return;
+    if (!window.confirm(form.dataset.confirm)) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener('click', async (event) => {
+    const btn = event.target.closest('[data-copy-target]');
+    if (!btn) return;
+    const target = document.getElementById(btn.dataset.copyTarget);
+    if (!target) return;
+    const value = target.value ?? target.textContent ?? '';
+    try {
+        await navigator.clipboard.writeText(value.trim());
+    } catch {
+        target.select?.();
+        document.execCommand?.('copy');
+    }
+    const prev = btn.textContent;
+    btn.textContent = 'Tersalin ✓';
+    btn.disabled = true;
+    window.setTimeout(() => {
+        btn.textContent = prev;
+        btn.disabled = false;
+    }, 1500);
+});
 
 const filter = document.querySelector('[data-row-filter]');
 if (filter) {
@@ -104,12 +136,12 @@ if (arTabs.length) {
             });
             if (videoFrame && tab.dataset.arVideo) {
                 videoFrame.src = tab.dataset.arVideo;
-                videoFrame.title = `Video Animasi 3D ${tab.dataset.arId} — ${tab.dataset.arTitle}`;
+                videoFrame.title = `Video Animasi 3D ${tab.dataset.arId} - ${tab.dataset.arTitle}`;
             }
             if (preview && tab.dataset.arImg) {
                 preview.style.opacity = '0.35';
                 preview.src = tab.dataset.arImg;
-                preview.alt = `${tab.dataset.arId} — ${tab.dataset.arTitle}`;
+                preview.alt = `${tab.dataset.arId} - ${tab.dataset.arTitle}`;
                 preview.onload = () => { preview.style.opacity = '1'; };
             }
             if (badgeId) badgeId.textContent = `${tab.dataset.arId} · ${tab.dataset.arPage}`;
@@ -156,22 +188,241 @@ if ((parallaxLayers.length || stageNodes.length) && !reducedMotion) {
     updateScrollEffects();
 }
 
-// Stylized E-book Page Grid Dropdown with AR Markers
-for (const selectBox of document.querySelectorAll('[data-grid-select]')) {
-    const trigger = selectBox.querySelector('[data-grid-trigger]');
-    if (!trigger) continue;
-    const setOpen = (open) => {
-        selectBox.classList.toggle('is-open', open);
-        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+// Stylized E-book Page Grid Dropdown with AR Markers (delegated so async swaps work cleanly)
+const closeAllGridSelects = (except = null) => {
+    for (const box of document.querySelectorAll('[data-grid-select].is-open')) {
+        if (box === except) continue;
+        box.classList.remove('is-open');
+        const trig = box.querySelector('[data-grid-trigger]');
+        if (trig) trig.setAttribute('aria-expanded', 'false');
+    }
+};
+
+document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-grid-trigger]');
+    if (trigger) {
+        const box = trigger.closest('[data-grid-select]');
+        if (!box) return;
+        const willOpen = !box.classList.contains('is-open');
+        closeAllGridSelects(box);
+        box.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        return;
+    }
+    if (!event.target.closest('[data-grid-select]')) {
+        closeAllGridSelects();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openBox = document.querySelector('[data-grid-select].is-open');
+    if (openBox) {
+        const trig = openBox.querySelector('[data-grid-trigger]');
+        closeAllGridSelects();
+        if (trig) trig.focus();
+    }
+});
+
+// Async E-book Page Turner (preserves scroll position & avoids full page reload)
+(() => {
+    let activeController = null;
+
+    const loadAsyncReader = async (url, pushHistory = true) => {
+        const container = document.querySelector('[data-async-reader]');
+        if (!container) {
+            window.location.assign(url);
+            return;
+        }
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+        closeAllGridSelects();
+        container.classList.add('is-loading');
+
+        try {
+            const response = await fetch(url, {
+                signal: activeController.signal,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const nextContainer = doc.querySelector('[data-async-reader]');
+            if (!nextContainer) {
+                window.location.assign(url);
+                return;
+            }
+
+            // Preload the next page image briefly so the swap does not flash blank
+            const nextImg = nextContainer.querySelector('.book-sheet img');
+            if (nextImg && nextImg.getAttribute('src')) {
+                await new Promise((resolve) => {
+                    const preloader = new Image();
+                    const timer = window.setTimeout(resolve, 450);
+                    preloader.onload = preloader.onerror = () => {
+                        window.clearTimeout(timer);
+                        resolve();
+                    };
+                    preloader.src = nextImg.getAttribute('src');
+                });
+            }
+
+            container.innerHTML = nextContainer.innerHTML;
+            if (doc.title) document.title = doc.title;
+            if (pushHistory && response.url) {
+                window.history.pushState({ asyncReader: true }, '', response.url);
+            }
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            window.location.assign(url);
+        } finally {
+            container.classList.remove('is-loading');
+        }
     };
-    trigger.addEventListener('click', () => setOpen(!selectBox.classList.contains('is-open')));
+
+    window.__loadAsyncReader = loadAsyncReader;
+
     document.addEventListener('click', (event) => {
-        if (!selectBox.contains(event.target)) setOpen(false);
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+        const link = event.target.closest('[data-async-reader] a.book-spot, [data-async-reader] a.pg-cell, [data-async-reader] a.ar-chip-btn');
+        if (!link || !link.href) return;
+        const targetUrl = new URL(link.href, window.location.href);
+        if (targetUrl.origin !== window.location.origin) return;
+        event.preventDefault();
+        loadAsyncReader(targetUrl.href, true);
     });
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && selectBox.classList.contains('is-open')) {
-            setOpen(false);
-            trigger.focus();
+
+    window.addEventListener('popstate', () => {
+        if (document.querySelector('[data-async-reader]')) {
+            loadAsyncReader(window.location.href, false);
         }
     });
-}
+})();
+
+// Offline Print-Ready QR Code Renderer (SVG + 1024px PNG export) & Release Source Toggle
+(() => {
+    const renderQrInto = (box, text) => {
+        if (!box || typeof window.qrcode !== 'function') return;
+        const value = (text || '').trim();
+        if (!value) {
+            box.innerHTML = '<small class="muted">Masukkan URL</small>';
+            return;
+        }
+        try {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(value, 'Byte');
+            qr.make();
+            const count = qr.getModuleCount();
+            const margin = 4;
+            const total = count + margin * 2;
+            let paths = '';
+            for (let r = 0; r < count; r++) {
+                for (let c = 0; c < count; c++) {
+                    if (qr.isDark(r, c)) {
+                        paths += `M${c + margin},${r + margin}h1v1h-1z`;
+                    }
+                }
+            }
+            const size = Number(box.dataset.qrSize) || 192;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${size}" height="${size}" shape-rendering="crispEdges">`
+                + `<rect width="100%" height="100%" fill="#ffffff"/>`
+                + `<path d="${paths}" fill="#16283b"/>`
+                + `</svg>`;
+            box.innerHTML = svg;
+            box.dataset.qrUrl = value;
+        } catch {
+            box.innerHTML = '<small class="muted">URL terlalu panjang untuk QR</small>';
+        }
+    };
+
+    for (const box of document.querySelectorAll('[data-qr-box]')) {
+        renderQrInto(box, box.dataset.qrUrl || window.location.href);
+    }
+
+    document.addEventListener('input', (event) => {
+        const input = event.target.closest('[data-qr-input]');
+        if (!input) return;
+        const box = document.getElementById(input.dataset.qrInput);
+        if (box) renderQrInto(box, input.value);
+    });
+
+    document.addEventListener('click', (event) => {
+        const preset = event.target.closest('[data-qr-preset]');
+        if (preset) {
+            const input = document.getElementById(preset.dataset.qrTarget);
+            if (input) {
+                input.value = preset.dataset.qrPreset;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            return;
+        }
+
+        const dl = event.target.closest('[data-qr-download]');
+        if (!dl) return;
+        const box = document.querySelector(dl.dataset.qrSource || '[data-qr-box]');
+        const svgEl = box?.querySelector('svg');
+        if (!svgEl) return;
+        const svgMarkup = new XMLSerializer().serializeToString(svgEl);
+        const filename = dl.dataset.qrFilename || 'QR-MolecularSeal.svg';
+
+        if (dl.dataset.qrDownload === 'svg') {
+            const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            return;
+        }
+
+        if (dl.dataset.qrDownload === 'png') {
+            const img = new Image();
+            const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+            const svgUrl = URL.createObjectURL(svgBlob);
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1024;
+                canvas.height = 1024;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 1024, 1024);
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(img, 0, 0, 1024, 1024);
+                URL.revokeObjectURL(svgUrl);
+                canvas.toBlob((pngBlob) => {
+                    if (!pngBlob) return;
+                    const pngUrl = URL.createObjectURL(pngBlob);
+                    const a = document.createElement('a');
+                    a.href = pngUrl;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(pngUrl);
+                }, 'image/png');
+            };
+            img.src = svgUrl;
+        }
+    });
+
+    const syncReleaseSource = (select) => {
+        const form = select.closest('form');
+        if (!form) return;
+        for (const panel of form.querySelectorAll('[data-source-panel]')) {
+            panel.hidden = panel.dataset.sourcePanel !== select.value;
+        }
+    };
+
+    document.addEventListener('change', (event) => {
+        const sel = event.target.closest('[data-release-source]');
+        if (sel) syncReleaseSource(sel);
+    });
+    for (const sel of document.querySelectorAll('[data-release-source]')) {
+        syncReleaseSource(sel);
+    }
+})();

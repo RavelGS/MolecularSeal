@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AppReleaseController;
 use App\Http\Controllers\AttemptController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CatalogEditorController;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 Route::view('/tutorial', 'tutorial')->name('tutorial');
+Route::get('/app', [AppReleaseController::class, 'show'])->name('app.show');
+Route::get('/app/download', [AppReleaseController::class, 'download'])->name('app.download');
 Route::get('/ebook', [BookController::class, 'index'])->name('book.index');
 Route::get('/ebook/{version}/{number}', [BookController::class, 'show'])->whereNumber('number')->name('book.show');
 Route::get('/gambar-buku/{version}/{number}', [BookController::class, 'image'])->whereNumber('number')->name('book.image');
@@ -41,6 +44,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/konten/{version}/halaman/{number}', [EditorController::class, 'show'])->whereNumber('number')->name('editor.show');
     Route::post('/konten/{version}/halaman/{number}', [EditorController::class, 'upload'])->whereNumber('number')->name('editor.upload');
     Route::post('/konten/{version}/terbit', [EditorController::class, 'publish'])->name('editor.publish');
+    Route::get('/konten/aplikasi', [AppReleaseController::class, 'index'])->name('editor.app.index');
+    Route::post('/konten/aplikasi', [AppReleaseController::class, 'store'])->name('editor.app.store');
+    Route::post('/konten/aplikasi/{id}/aktifkan', [AppReleaseController::class, 'activate'])->name('editor.app.activate');
+    Route::delete('/konten/aplikasi/{id}', [AppReleaseController::class, 'destroy'])->name('editor.app.destroy');
 });
 
 Route::middleware(['auth', 'can:manage,'.PublicCatalogCase::class])->prefix('latihan')->name('practice.')->group(function () {

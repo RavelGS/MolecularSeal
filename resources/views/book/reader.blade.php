@@ -17,6 +17,7 @@
     $availableAr = collect($arPages)->filter(fn ($info, $pg) => $numbers->contains($pg));
     $currentAr = $arPages[$number] ?? null;
 @endphp
+<div class="stack" data-async-reader>
 <header class="page-title">
     <div class="split">
         <p class="eyebrow">{{ $version->title }}</p>
@@ -103,4 +104,5 @@
         </section>
     @endif
 </section>
+</div>
 @endsection

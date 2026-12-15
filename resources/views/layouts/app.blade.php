@@ -6,6 +6,7 @@
     <meta name="description" content="Molecular Seal, buku cerita-kuis hemostasis dan portal belajar kelas.">
     <title>@yield('title', 'Beranda') · Molecular Seal</title>
     <link rel="stylesheet" href="{{ asset('molecular.css') }}">
+    <script defer src="{{ asset('qrcode.js') }}"></script>
     <script defer src="{{ asset('molecular.js') }}"></script>
 </head>
 <body>
@@ -103,11 +104,15 @@
             <nav class="navigation" aria-label="Navigasi utama">
                 <a href="{{ route('book.index') }}" @if(request()->routeIs('book.*')) aria-current="page" @endif>E-book</a>
                 <a href="{{ route('tutorial') }}" @if(request()->routeIs('tutorial')) aria-current="page" @endif>Tutorial</a>
+                <a href="{{ route('app.show') }}" @if(request()->routeIs('app.*')) aria-current="page" @endif>Unduh App</a>
                 @can('manage', \App\Models\PublicCatalogCase::class)
-                    <a href="{{ route('practice.index') }}">Latihan publik</a>
+                    <a href="{{ route('practice.index') }}" @if(request()->routeIs('practice.*')) aria-current="page" @endif>Latihan publik</a>
                 @endcan
                 @auth
-                    <a href="{{ route('portal') }}" @if(request()->routeIs('portal','editor.*','assignments.results','attempt.*')) aria-current="page" @endif>{{ auth()->user()->role === 'editor' ? 'Konten' : 'Ruang kelas' }}</a>
+                    @if(auth()->user()->role === 'editor')
+                        <a href="{{ route('editor.app.index') }}" @if(request()->routeIs('editor.app.*')) aria-current="page" @endif>Kelola APK</a>
+                    @endif
+                    <a href="{{ route('portal') }}" @if(request()->routeIs('portal','editor.index','editor.show','assignments.results','attempt.*')) aria-current="page" @endif>{{ auth()->user()->role === 'editor' ? 'Konten' : 'Ruang kelas' }}</a>
                     <form action="{{ route('logout') }}" method="post">@csrf<button class="button small" type="submit">Keluar</button></form>
                 @else
                     <a class="button small" href="{{ route('login') }}">Masuk</a>

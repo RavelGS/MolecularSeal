@@ -24,7 +24,7 @@
     @foreach($questions as $quiz)
         <details class="accordion">
             <summary>{{ $quiz['quiz_id'] }} · {{ $quiz['title'] }}</summary>
-            <p>Pilihan pertama {{ $answers->get($quiz['quiz_id'])?->choice ?? '—' }}
+            <p>Pilihan pertama {{ $answers->get($quiz['quiz_id'])?->choice ?? '-' }}
                 @if($assignment->show_discussion) · Jawaban benar {{ $quiz['correct_answer'] }} @endif
             </p>
             @if($assignment->show_discussion)<p>{{ $quiz['explanation'] }}</p>@endif
