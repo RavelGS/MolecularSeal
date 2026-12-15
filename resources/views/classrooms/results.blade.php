@@ -73,6 +73,7 @@
                     <th scope="col">Status</th>
                     <th scope="col">Nilai</th>
                     <th scope="col">Riwayat</th>
+                    <th scope="col">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -90,9 +91,18 @@
                             <span class="muted">-</span>
                         @endif
                     </td>
+                    <td>
+                        <form method="post"
+                              action="{{ $row['guest'] ? route('classes.guests.destroy', [$assignment->classroom, $row['id']]) : route('classes.students.destroy', [$assignment->classroom, $row['id']]) }}"
+                              data-confirm="Keluarkan {{ $row['name'] }} dari kelas {{ $assignment->classroom->name }}?">
+                            @csrf
+                            @method('delete')
+                            <button type="submit" class="button small danger">Keluarkan</button>
+                        </form>
+                    </td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="muted">Belum ada siswa di kelas ini.</td></tr>
+                <tr><td colspan="5" class="muted">Belum ada siswa di kelas ini.</td></tr>
             @endforelse
             </tbody>
         </table>

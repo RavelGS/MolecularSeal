@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Tinjau edisi')
+@section('title', 'Editor halaman')
 
 @section('content')
 @php
@@ -16,18 +16,30 @@
     ];
     $availableAr = collect($arPages)->filter(fn ($info, $pg) => $numbers->contains($pg));
     $currentAr = $arPages[$page->number] ?? null;
+    $statusLabel = match ($version->status) {
+        'published' => 'Edisi terbit',
+        'hidden' => 'Disembunyikan',
+        default => 'Draf edisi',
+    };
+    $nextSuggestedNumber = ($numbers->max() ?? 0) + 1;
+    [$left, $top, $frameW, $frameH] = $page->frame ?? [0, 0, 1, 1];
 @endphp
 
 <header class="page-title split">
     <div>
-        <p class="eyebrow">{{ $version->status === 'draft' ? 'Draf edisi' : 'Edisi terbit' }}</p>
+        <p class="eyebrow">{{ $statusLabel }}</p>
         <h1>{{ $version->title }}</h1>
         <p>Halaman {{ $page->number === 0 ? 'Sampul' : $page->number }} · {{ $page->title }}</p>
     </div>
-    <a class="button small" href="{{ route('editor.index') }}">&larr; Daftar edisi</a>
+    <div class="actions">
+        @if($version->status === 'published')
+            <a class="button small" href="{{ route('book.show', [$version, $page->number]) }}">Buka di E-book</a>
+        @endif
+        <a class="button small" href="{{ route('editor.index') }}">&larr; Daftar buku</a>
+    </div>
 </header>
 
-<div class="room-grid">
+<div class="room-grid" data-hotspot-editor>
     <div class="reader stack">
         <div class="split reader-toolbar">
             <div class="field-group">
@@ -69,47 +81,105 @@
                     </div>
                 </div>
             </div>
-            @if($page->links)
-                <label class="check" style="margin-top:16px;">
-                    <input type="checkbox" data-hotspot-toggle> Preview area klik ({{ count($page->links) }})
+            <div class="actions" style="margin-top:16px;">
+                <label class="check">
+                    <input type="checkbox" data-hotspot-toggle checked> Tampilkan kotak tombol (<span data-hotspot-count>{{ count($page->links ?? []) }}</span>)
                 </label>
-            @endif
+                <button type="button" class="button small" data-hotspot-add>+ Tambah kotak</button>
+            </div>
         </div>
 
-        @include('book.sheet', ['hotspots' => [], 'previewHotspots' => $page->links])
+        <figure class="book-sheet show-hotspots" data-hotspot-stage
+                aria-label="Kanvas editor {{ $page->number === 0 ? 'Sampul' : 'Halaman '.$page->number }}"
+                style="aspect-ratio: {{ $page->width * $frameW }} / {{ $page->height * $frameH }}">
+            <img src="{{ route('book.image', [$version, $page->number]) }}?v={{ $page->updated_at?->timestamp ?? 1 }}"
+                 alt="Halaman {{ $page->number }}. {{ $page->title }}"
+                 draggable="false"
+                 style="width:{{ 100 / $frameW }}%;left:{{ -100 * $left / $frameW }}%;top:{{ -100 * $top / $frameH }}%">
+            <div class="hotspot-overlay" data-hotspot-layer></div>
+        </figure>
     </div>
 
     <div class="stack">
+        <form class="panel stack compact" method="post" action="{{ route('editor.links', [$version, $page->number]) }}" data-hotspot-form>
+            @csrf
+            @method('put')
+            <div class="split">
+                <h2>Editor kotak tombol</h2>
+                <span class="badge" data-hotspot-count-badge>{{ count($page->links ?? []) }} kotak</span>
+            </div>
+            <p class="muted">Seret kotak langsung pada gambar untuk memindahkan posisi, atau tarik sudut/tepi kotak untuk mengubah ukuran.</p>
+
+            <input type="hidden" name="links_json" data-hotspot-input value="{{ json_encode($page->links ?? [], JSON_UNESCAPED_UNICODE) }}">
+
+            <div class="hotspot-inspector stack compact" data-hotspot-inspector hidden>
+                <div class="split">
+                    <strong data-inspector-title>Kotak #1</strong>
+                    <button type="button" class="button small danger" data-hotspot-delete>Hapus kotak</button>
+                </div>
+                <div class="fields">
+                    <label>Halaman tujuan
+                        <input type="number" min="0" max="999" data-field="dest">
+                    </label>
+                    <label>Lebar (W)
+                        <input type="number" step="0.001" min="0.01" max="1" data-field="w">
+                    </label>
+                    <label class="wide">Label tautan
+                        <input type="text" maxlength="140" data-field="label">
+                    </label>
+                    <label>Posisi X
+                        <input type="number" step="0.001" min="0" max="0.99" data-field="x">
+                    </label>
+                    <label>Posisi Y
+                        <input type="number" step="0.001" min="0" max="0.99" data-field="y">
+                    </label>
+                    <label>Tinggi (H)
+                        <input type="number" step="0.001" min="0.01" max="1" data-field="h">
+                    </label>
+                </div>
+            </div>
+
+            <div class="hotspot-list" data-hotspot-list></div>
+
+            <div class="actions">
+                <button type="submit" class="button primary">Simpan semua kotak tombol</button>
+            </div>
+
+            <details class="accordion">
+                <summary>Mode JSON lanjutan</summary>
+                <p class="muted">Format tiap item: <code>[halaman_tujuan, "Label", x, y, w, h]</code> (skala 0-1).</p>
+                <textarea rows="6" spellcheck="false" data-hotspot-raw>{{ json_encode($page->links ?? [], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</textarea>
+                <button type="button" class="button small" data-hotspot-apply-raw style="margin-top:6px;">Terapkan JSON ke kanvas</button>
+            </details>
+        </form>
+
         @if($version->status === 'draft')
             <form class="panel stack compact" action="{{ route('editor.upload', [$version, $page->number]) }}" method="post" enctype="multipart/form-data">
                 @csrf
-                <h2>Gambar halaman</h2>
+                <h2>Ganti gambar halaman</h2>
                 <label>PNG, JPG, atau WebP <input name="image" type="file" accept="image/png,image/jpeg,image/webp" required></label>
-                <label class="check"><input type="checkbox" name="same_layout" value="1"> Tata letak dan nomor tujuan sama</label>
-                @if($page->links)
-                    <details class="accordion">
-                        <summary>Koordinat area klik ({{ count($page->links) }})</summary>
-                        <p class="muted">Format <code>[x, y, lebar, tinggi]</code> dalam skala 0-1 dari kiri atas.</p>
-                        <ol style="font-size:.84rem; margin:6px 0;">@foreach($page->links as $link)<li>{{ $link[1] }}</li>@endforeach</ol>
-                        <label>Koordinat JSON <textarea name="areas" rows="6" spellcheck="false">{{ old('areas', json_encode(array_map(fn ($link) => array_slice($link, 2), $page->links), JSON_PRETTY_PRINT)) }}</textarea></label>
-                    </details>
-                @endif
-                <button class="button primary" type="submit">Simpan gambar asli</button>
+                <label class="check"><input type="checkbox" name="same_layout" value="1" checked> Pertahankan kotak tombol saat ini</label>
+                <button class="button" type="submit">Unggah gambar baru</button>
             </form>
             <form class="panel stack compact" method="post" action="{{ route('editor.publish', $version) }}"
-                  data-confirm="Terbitkan edisi {{ $version->title }}? Setelah terbit, edisi akan terkunci permanen dan bisa dipakai untuk tugas baru.">
+                  data-confirm="Terbitkan edisi {{ $version->title }}?">
                 @csrf
                 <h2>Terbitkan edisi</h2>
-                <p class="muted">Setelah terbit, edisi ini terkunci dan dapat dipilih guru untuk tugas baru.</p>
-                <button class="button" type="submit">Terbitkan edisi</button>
+                <p class="muted">Terbitkan draf agar muncul di E-book dan tersedia untuk penugasan.</p>
+                <button class="button primary" type="submit">Terbitkan edisi</button>
             </form>
-        @else
-            <section class="panel stack compact">
-                <h2>Edisi terkunci</h2>
-                <p class="muted">Edisi yang sudah terbit tidak dapat diubah langsung. Buat draf baru dari daftar edisi untuk mengganti gambar atau area klik.</p>
-                <a class="button" href="{{ route('book.show', [$version, $page->number]) }}">Buka di E-book</a>
-            </section>
         @endif
+
+        <details class="panel accordion">
+            <summary>+ Tambah halaman baru ke buku ini</summary>
+            <form class="stack compact" method="post" action="{{ route('editor.page.add', $version) }}" enctype="multipart/form-data">
+                @csrf
+                <label>Nomor halaman <input type="number" name="number" min="0" max="999" value="{{ $nextSuggestedNumber }}" required></label>
+                <label>Judul halaman <input name="title" placeholder="Halaman {{ $nextSuggestedNumber }}" maxlength="140"></label>
+                <label>Gambar halaman <input type="file" name="image" accept="image/png,image/jpeg,image/webp" required></label>
+                <button class="button" type="submit">Tambahkan halaman</button>
+            </form>
+        </details>
     </div>
 </div>
 @endsection

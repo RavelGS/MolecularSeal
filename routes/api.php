@@ -20,7 +20,9 @@ Route::name('api.')->middleware('throttle:120,1,molecular-api:')->group(function
             Route::get('/assignments', [ClassroomGuestController::class, 'assignments'])->name('assignments');
             Route::get('/assignments/{assignment}/case', [ClassroomGuestController::class, 'show'])->name('case');
             Route::get('/assignments/{assignment}/pages/{number}/image', [ClassroomGuestController::class, 'image'])->whereNumber('number')->name('image');
+            Route::post('/assignments/{assignment}/start', [AttemptController::class, 'guestStart'])->name('start');
             Route::post('/assignments/{assignment}/sync', [ClassroomGuestController::class, 'sync'])->name('sync');
+            Route::delete('/leave', [ClassroomGuestController::class, 'leave'])->name('leave');
         });
     });
 
@@ -47,6 +49,7 @@ Route::name('api.')->middleware('throttle:120,1,molecular-api:')->group(function
         Route::post('/classes/{classroom}/assignments', [ClassroomController::class, 'assignment'])->name('assignments.store');
         Route::get('/me/assignments', [ClassroomController::class, 'assignments'])->name('assignments.mine');
         Route::get('/assignments/{assignment}/results', [ClassroomController::class, 'results'])->name('assignments.results');
+        Route::post('/assignments/{assignment}/start', [AttemptController::class, 'apiStart'])->name('attempt.start');
         Route::post('/assignments/{assignment}/sync', [AttemptController::class, 'sync'])->name('attempt.sync');
     });
 });

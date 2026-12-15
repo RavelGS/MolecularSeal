@@ -31,6 +31,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/kelas', [ClassroomController::class, 'store'])->name('classes.store');
     Route::post('/kelas/gabung', [ClassroomController::class, 'join'])->middleware('throttle:12,1')->name('classes.join');
     Route::post('/kelas/{classroom}/mahasiswa', [ClassroomController::class, 'addStudent'])->name('classes.students.store');
+    Route::delete('/kelas/{classroom}/mahasiswa/{student}', [ClassroomController::class, 'removeStudent'])->name('classes.students.destroy');
+    Route::delete('/kelas/{classroom}/tamu/{guest}', [ClassroomController::class, 'removeGuest'])->name('classes.guests.destroy');
     Route::post('/kelas/{classroom}/kode', [ClassroomController::class, 'rotate'])->name('classes.rotate');
     Route::post('/kelas/{classroom}/tugas', [ClassroomController::class, 'assignment'])->name('assignments.store');
     Route::get('/tugas/{assignment}/hasil', [ClassroomController::class, 'results'])->name('assignments.results');
@@ -40,10 +42,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/sesi/{attempt}/kirim', [AttemptController::class, 'submit'])->name('attempt.submit');
     Route::get('/sesi/{attempt}/hasil', [AttemptController::class, 'result'])->name('attempt.result');
     Route::get('/konten', [EditorController::class, 'index'])->name('editor.index');
+    Route::post('/konten/baru', [EditorController::class, 'storeNew'])->name('editor.store');
     Route::post('/konten/{version}/draf', [EditorController::class, 'draft'])->name('editor.draft');
     Route::get('/konten/{version}/halaman/{number}', [EditorController::class, 'show'])->whereNumber('number')->name('editor.show');
+    Route::post('/konten/{version}/halaman/tambah', [EditorController::class, 'addPage'])->name('editor.page.add');
     Route::post('/konten/{version}/halaman/{number}', [EditorController::class, 'upload'])->whereNumber('number')->name('editor.upload');
+    Route::put('/konten/{version}/halaman/{number}/tautan', [EditorController::class, 'updateLinks'])->whereNumber('number')->name('editor.links');
     Route::post('/konten/{version}/terbit', [EditorController::class, 'publish'])->name('editor.publish');
+    Route::post('/konten/{version}/visibilitas', [EditorController::class, 'toggleHidden'])->name('editor.visibility');
+    Route::delete('/konten/{version}', [EditorController::class, 'destroy'])->name('editor.destroy');
     Route::get('/konten/aplikasi', [AppReleaseController::class, 'index'])->name('editor.app.index');
     Route::post('/konten/aplikasi', [AppReleaseController::class, 'store'])->name('editor.app.store');
     Route::post('/konten/aplikasi/{id}/aktifkan', [AppReleaseController::class, 'activate'])->name('editor.app.activate');

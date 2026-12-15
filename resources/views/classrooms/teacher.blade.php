@@ -48,7 +48,7 @@
                     <div>
                         <p class="eyebrow">Kelas</p>
                         <h2>{{ $classroom->name }}</h2>
-                        <p class="muted">{{ $classroom->students_count }} siswa · {{ $classroom->assignments->count() }} tugas</p>
+                        <p class="muted">{{ $classroom->students_count }} mahasiswa · {{ $classroom->guests_count ?? 0 }} tamu · {{ $classroom->assignments->count() }} tugas</p>
                     </div>
                     <div class="actions">
                         <div class="class-code-box">
@@ -67,6 +67,7 @@
                 <div class="split" style="padding-top:4px;">
                     <span class="eyebrow" style="color:var(--muted);">Daftar penugasan</span>
                     <div class="actions">
+                        <button class="button small" type="button" data-open-dialog="roster-modal-{{ $classroom->id }}">Peserta ({{ $classroom->students_count + ($classroom->guests_count ?? 0) }})</button>
                         <button class="button small" type="button" data-open-dialog="student-modal-{{ $classroom->id }}">+ Mahasiswa</button>
                         <button class="button primary small" type="button" data-open-dialog="task-modal-{{ $classroom->id }}">+ Buat tugas</button>
                     </div>
@@ -86,6 +87,52 @@
                     @endforelse
                 </div>
             </section>
+
+            <dialog id="roster-modal-{{ $classroom->id }}" class="modal-dialog">
+                <div class="split modal-head">
+                    <div>
+                        <p class="eyebrow">{{ $classroom->name }}</p>
+                        <h2>Daftar peserta kelas</h2>
+                    </div>
+                    <form method="dialog"><button class="button small">Tutup</button></form>
+                </div>
+                <div class="stack compact">
+                    @if($classroom->students->isEmpty() && $classroom->guests->isEmpty())
+                        <p class="muted">Belum ada mahasiswa maupun tamu di kelas ini.</p>
+                    @else
+                        <div class="rows">
+                            @foreach($classroom->students as $student)
+                                <div class="row">
+                                    <div>
+                                        <strong>{{ $student->name }}</strong>
+                                        <p class="muted">{{ $student->email }}</p>
+                                    </div>
+                                    <form method="post" action="{{ route('classes.students.destroy', [$classroom, $student]) }}"
+                                          data-confirm="Keluarkan {{ $student->name }} dari kelas {{ $classroom->name }}?">
+                                        @csrf
+                                        @method('delete')
+                                        <button type="submit" class="button small danger">Keluarkan</button>
+                                    </form>
+                                </div>
+                            @endforeach
+                            @foreach($classroom->guests as $guest)
+                                <div class="row">
+                                    <div class="actions" style="gap:7px;">
+                                        <strong>{{ $guest->name }}</strong>
+                                        <span class="badge">Tamu</span>
+                                    </div>
+                                    <form method="post" action="{{ route('classes.guests.destroy', [$classroom, $guest]) }}"
+                                          data-confirm="Hapus tamu {{ $guest->name }} beserta percobaannya dari kelas {{ $classroom->name }}?">
+                                        @csrf
+                                        @method('delete')
+                                        <button type="submit" class="button small danger">Keluarkan</button>
+                                    </form>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            </dialog>
 
             <dialog id="student-modal-{{ $classroom->id }}" class="modal-dialog compact-modal">
                 <div class="split modal-head">

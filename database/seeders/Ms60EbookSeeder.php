@@ -31,8 +31,8 @@ class Ms60EbookSeeder extends Seeder
         }
         $pages = json_decode($manifest, true, flags: JSON_THROW_ON_ERROR);
         if (array_column($pages, 'number') !== range(0, 60)
-            || array_sum(array_map(fn (array $page): int => count($page['links']), $pages)) !== 235) {
-            throw new RuntimeException('E-book harus memuat sampul, halaman 1–60, dan 235 tautan.');
+            || array_sum(array_map(fn (array $page): int => count($page['links']), $pages)) < 235) {
+            throw new RuntimeException('E-book harus memuat sampul, halaman 1–60, dan minimal 235 tautan.');
         }
         foreach ($pages as $i => $page) {
             $path = "books/ms60-ebook/{$page['number']}.png";
@@ -56,6 +56,7 @@ class Ms60EbookSeeder extends Seeder
                 $edition->pages()->updateOrCreate(['number' => $page['number']], $page);
             }
         });
-        $this->command->info('MS60 terpasang: sampul, 60 halaman, 235 tautan.');
+        $linkCount = array_sum(array_map(fn (array $page): int => count($page['links']), $pages));
+        $this->command->info("MS60 terpasang: sampul, 60 halaman, {$linkCount} tautan.");
     }
 }

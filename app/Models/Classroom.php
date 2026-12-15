@@ -21,4 +21,9 @@ class Classroom extends Model
     {
         return $this->hasMany(Assignment::class, 'class_id');
     }
+
+    public function guests(): HasMany
+    {
+        return $this->hasMany(ClassroomGuest::class, 'class_id');
+    }
 }

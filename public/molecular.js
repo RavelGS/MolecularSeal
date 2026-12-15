@@ -491,3 +491,246 @@ document.addEventListener('keydown', (event) => {
         syncReleaseSource(sel);
     }
 })();
+
+// Interactive Visual Hotspot Box Editor (/konten/{version}/halaman/{number})
+(() => {
+    const root = document.querySelector('[data-hotspot-editor]');
+    if (!root) return;
+
+    const stage = root.querySelector('[data-hotspot-stage]');
+    const layer = root.querySelector('[data-hotspot-layer]');
+    const hiddenInput = root.querySelector('[data-hotspot-input]');
+    const rawArea = root.querySelector('[data-hotspot-raw]');
+    const applyRawBtn = root.querySelector('[data-hotspot-apply-raw]');
+    const addBtn = root.querySelector('[data-hotspot-add]');
+    const delBtn = root.querySelector('[data-hotspot-delete]');
+    const toggleBox = root.querySelector('[data-hotspot-toggle]');
+    const countLabel = root.querySelector('[data-hotspot-count]');
+    const countBadge = root.querySelector('[data-hotspot-count-badge]');
+    const inspector = root.querySelector('[data-hotspot-inspector]');
+    const inspectorTitle = root.querySelector('[data-inspector-title]');
+    const listBox = root.querySelector('[data-hotspot-list]');
+    const fields = {
+        dest: root.querySelector('[data-field="dest"]'),
+        label: root.querySelector('[data-field="label"]'),
+        x: root.querySelector('[data-field="x"]'),
+        y: root.querySelector('[data-field="y"]'),
+        w: root.querySelector('[data-field="w"]'),
+        h: root.querySelector('[data-field="h"]'),
+    };
+
+    let items = [];
+    try {
+        const parsed = JSON.parse(hiddenInput.value || '[]');
+        if (Array.isArray(parsed)) items = parsed;
+    } catch {
+        items = [];
+    }
+    let selected = items.length ? 0 : -1;
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const round4 = (v) => Math.round(v * 10000) / 10000;
+
+    const syncSerialized = () => {
+        const jsonCompact = JSON.stringify(items);
+        hiddenInput.value = jsonCompact;
+        if (rawArea) rawArea.value = JSON.stringify(items, null, 2);
+        if (countLabel) countLabel.textContent = String(items.length);
+        if (countBadge) countBadge.textContent = `${items.length} kotak`;
+    };
+
+    const syncInspector = () => {
+        if (!inspector) return;
+        const item = items[selected];
+        if (!item) {
+            inspector.hidden = true;
+            return;
+        }
+        inspector.hidden = false;
+        if (inspectorTitle) inspectorTitle.textContent = `Kotak #${selected + 1} -> Hlm. ${item[0]}`;
+        if (fields.dest) fields.dest.value = item[0];
+        if (fields.label) fields.label.value = item[1];
+        if (fields.x) fields.x.value = round4(item[2]);
+        if (fields.y) fields.y.value = round4(item[3]);
+        if (fields.w) fields.w.value = round4(item[4]);
+        if (fields.h) fields.h.value = round4(item[5]);
+    };
+
+    const renderList = () => {
+        if (!listBox) return;
+        listBox.innerHTML = '';
+        items.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hotspot-list-item' + (idx === selected ? ' is-selected' : '');
+            btn.innerHTML = `<span><strong>#${idx + 1}</strong> · ${escapeHtml(item[1])}</span><code>-> p.${item[0]}</code>`;
+            btn.addEventListener('click', () => {
+                selected = idx;
+                render();
+            });
+            listBox.appendChild(btn);
+        });
+    };
+
+    const escapeHtml = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const renderCanvas = () => {
+        if (!layer) return;
+        layer.innerHTML = '';
+        items.forEach((item, idx) => {
+            const [dest, label, x, y, w, h] = item;
+            const box = document.createElement('div');
+            box.className = 'hotspot-editor-box' + (idx === selected ? ' is-selected' : '');
+            box.style.left = `${x * 100}%`;
+            box.style.top = `${y * 100}%`;
+            box.style.width = `${w * 100}%`;
+            box.style.height = `${h * 100}%`;
+            box.title = `${label} -> Hlm. ${dest}`;
+            box.dataset.idx = String(idx);
+
+            const tag = document.createElement('span');
+            tag.className = 'hotspot-tag';
+            tag.textContent = `#${idx + 1} -> p.${dest}`;
+            box.appendChild(tag);
+
+            for (const dir of ['nw', 'ne', 'sw', 'se', 'e', 's']) {
+                const handle = document.createElement('span');
+                handle.className = `hotspot-handle dir-${dir}`;
+                handle.dataset.handle = dir;
+                box.appendChild(handle);
+            }
+
+            layer.appendChild(box);
+        });
+    };
+
+    const render = () => {
+        syncSerialized();
+        renderCanvas();
+        renderList();
+        syncInspector();
+    };
+
+    // Pointer drag & resize
+    let drag = null;
+    layer?.addEventListener('pointerdown', (event) => {
+        const box = event.target.closest('.hotspot-editor-box');
+        if (!box) return;
+        event.preventDefault();
+        const idx = Number(box.dataset.idx);
+        selected = idx;
+        renderList();
+        syncInspector();
+        layer.querySelectorAll('.hotspot-editor-box').forEach((el, i) => el.classList.toggle('is-selected', i === idx));
+
+        const rect = stage.getBoundingClientRect();
+        const handle = event.target.closest('.hotspot-handle')?.dataset.handle || 'move';
+        const [, , x, y, w, h] = items[idx];
+        drag = { idx, handle, startX: event.clientX, startY: event.clientY, rect, orig: [x, y, w, h], box };
+        box.setPointerCapture?.(event.pointerId);
+    });
+
+    window.addEventListener('pointermove', (event) => {
+        if (!drag) return;
+        const { idx, handle, startX, startY, rect, orig, box } = drag;
+        const dx = (event.clientX - startX) / Math.max(1, rect.width);
+        const dy = (event.clientY - startY) / Math.max(1, rect.height);
+        let [x, y, w, h] = orig;
+
+        if (handle === 'move') {
+            x = clamp(x + dx, 0, 1 - w);
+            y = clamp(y + dy, 0, 1 - h);
+        } else {
+            if (handle.includes('e')) w = clamp(w + dx, 0.015, 1 - x);
+            if (handle.includes('s')) h = clamp(h + dy, 0.015, 1 - y);
+            if (handle.includes('w')) {
+                const nextX = clamp(x + dx, 0, x + w - 0.015);
+                w = w + (x - nextX);
+                x = nextX;
+            }
+            if (handle.includes('n')) {
+                const nextY = clamp(y + dy, 0, y + h - 0.015);
+                h = h + (y - nextY);
+                y = nextY;
+            }
+        }
+
+        items[idx][2] = round4(x);
+        items[idx][3] = round4(y);
+        items[idx][4] = round4(w);
+        items[idx][5] = round4(h);
+
+        box.style.left = `${x * 100}%`;
+        box.style.top = `${y * 100}%`;
+        box.style.width = `${w * 100}%`;
+        box.style.height = `${h * 100}%`;
+        syncInspector();
+        syncSerialized();
+    });
+
+    window.addEventListener('pointerup', () => {
+        if (!drag) return;
+        drag = null;
+        render();
+    });
+
+    // Inspector numeric & text inputs
+    Object.entries(fields).forEach(([key, input]) => {
+        input?.addEventListener('input', () => {
+            const item = items[selected];
+            if (!item) return;
+            if (key === 'dest') {
+                item[0] = Math.max(0, Math.min(999, parseInt(input.value || '0', 10) || 0));
+            } else if (key === 'label') {
+                item[1] = input.value;
+            } else {
+                const val = parseFloat(input.value);
+                if (!Number.isFinite(val)) return;
+                if (key === 'x') item[2] = round4(clamp(val, 0, 1 - item[4]));
+                if (key === 'y') item[3] = round4(clamp(val, 0, 1 - item[5]));
+                if (key === 'w') item[4] = round4(clamp(val, 0.01, 1 - item[2]));
+                if (key === 'h') item[5] = round4(clamp(val, 0.01, 1 - item[3]));
+            }
+            syncSerialized();
+            renderCanvas();
+            renderList();
+            if (inspectorTitle) inspectorTitle.textContent = `Kotak #${selected + 1} -> Hlm. ${item[0]}`;
+        });
+    });
+
+    addBtn?.addEventListener('click', () => {
+        items.push([1, 'Tautan baru', 0.25, 0.45, 0.38, 0.04]);
+        selected = items.length - 1;
+        if (toggleBox && !toggleBox.checked) {
+            toggleBox.checked = true;
+            stage.classList.add('show-hotspots');
+        }
+        render();
+    });
+
+    delBtn?.addEventListener('click', () => {
+        if (selected < 0 || selected >= items.length) return;
+        items.splice(selected, 1);
+        selected = items.length ? Math.min(selected, items.length - 1) : -1;
+        render();
+    });
+
+    applyRawBtn?.addEventListener('click', () => {
+        if (!rawArea) return;
+        try {
+            const parsed = JSON.parse(rawArea.value);
+            if (!Array.isArray(parsed)) throw new Error('Harus array JSON');
+            items = parsed;
+            selected = items.length ? 0 : -1;
+            render();
+        } catch (err) {
+            window.alert('JSON tidak valid: ' + err.message);
+        }
+    });
+
+    render();
+})();

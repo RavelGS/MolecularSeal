@@ -27,4 +27,9 @@ class BookVersion extends Model
     {
         return $this->hasMany(BookPage::class)->orderBy('number');
     }
+
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
 }

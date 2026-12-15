@@ -94,7 +94,7 @@ class BookController extends Controller
         ]);
         $quizzes = collect($version->catalog['quizzes'])
             ->filter(fn (array $quiz): bool => in_array($quiz['book_page'], $case['required_sequence'], true) || (!$quiz['required'] && $quiz['case_scope'] === 'Bersama'))
-            ->map(fn (array $quiz): array => array_intersect_key($quiz, array_flip(['quiz_id', 'book_page', 'title', 'intro', 'question', 'options', 'hint', 'ar_reference'])))
+            ->map(fn (array $quiz): array => array_intersect_key($quiz, array_flip(['quiz_id', 'book_page', 'title', 'intro', 'question', 'options', 'hint', 'ar_reference', 'ar_hints'])))
             ->values();
 
         return response()->json(['data' => [

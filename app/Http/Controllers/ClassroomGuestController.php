@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Assignment;
+use App\Models\Attempt;
 use App\Models\Classroom;
 use App\Models\ClassroomGuest;
 use Illuminate\Http\JsonResponse;
@@ -77,6 +78,20 @@ class ClassroomGuestController extends Controller
         $this->allowAssignment($request, $assignment);
 
         return $attempts->sync($request, $assignment);
+    }
+
+    public function leave(Request $request): JsonResponse
+    {
+        $guest = $this->guest($request);
+        DB::transaction(function () use ($guest): void {
+            $guest->tokens()->delete();
+            Attempt::where('classroom_guest_id', $guest->id)->whereNull('submitted_at')->delete();
+            if (!Attempt::where('classroom_guest_id', $guest->id)->exists()) {
+                $guest->delete();
+            }
+        });
+
+        return response()->json(['data' => ['left' => true]]);
     }
 
     private function guest(Request $request): ClassroomGuest

@@ -124,6 +124,97 @@ class CatalogManifestValidationTest extends TestCase
         $this->assertSame(['p25', 'p37', 'p39', 'p40'], array_column($stored['pages'], 'image_key'));
     }
 
+    private function draftWithHints(): array
+    {
+        $draft = $this->draft();
+        $draft['pages'][0]['ar']['hints'] = [
+            ['id' => 'tepi_endotel', 'title' => 'Tepi Endotel Cedera',
+                'body' => 'Celah endotel menyingkap kolagen subendotel di lokasi luka.',
+                'anchor_x' => 0, 'anchor_y' => 0.23, 'anchor_z' => 0],
+            ['id' => 'dinding_pembuluh', 'title' => 'Dinding Pembuluh',
+                'body' => 'Otot polos dinding pembuluh menyempit pada cedera lokal.',
+                'anchor_x' => 0.1, 'anchor_y' => 0.05, 'anchor_z' => -0.08],
+        ];
+
+        return $draft;
+    }
+
+    public function test_manifest_ar_without_hints_stays_valid_and_payload_is_unchanged(): void
+    {
+        $this->createDraft($this->draft());
+
+        $stored = $this->getJson('/latihan/manifest-ar')->assertOk()->json('draft');
+        $this->assertSame('ar_p25_netral', $stored['pages'][0]['ar']['placement_id']);
+        $this->assertEmpty($stored['pages'][0]['ar']['hints'] ?? null);
+
+        $this->postJson('/latihan/manifest-ar/terbit', ['public_practice' => true])
+            ->assertOk()->assertJsonPath('revision', 1);
+        $package = $this->getJson('/api/catalog/v1/cases/manifest-ar/revisions/1')->assertOk()->json('data');
+        $this->assertSame('ar_p25_netral', $package['pages'][0]['ar']['placement_id']);
+        $this->assertArrayNotHasKey('hints', $package['pages'][0]['ar']);
+    }
+
+    public function test_manifest_ar_hints_are_stored_and_published_intact(): void
+    {
+        $this->createDraft($this->draftWithHints());
+
+        $stored = $this->getJson('/latihan/manifest-ar')->assertOk()->json('draft');
+        $this->assertSame(
+            ['tepi_endotel', 'dinding_pembuluh'],
+            array_column($stored['pages'][0]['ar']['hints'], 'id')
+        );
+        $this->assertEqualsWithDelta(0.23, $stored['pages'][0]['ar']['hints'][0]['anchor_y'], 0.0001);
+
+        $this->postJson('/latihan/manifest-ar/terbit', ['public_practice' => true])
+            ->assertOk()->assertJsonPath('revision', 1);
+        $package = $this->getJson('/api/catalog/v1/cases/manifest-ar/revisions/1')->assertOk()->json('data');
+        $hints = $package['pages'][0]['ar']['hints'];
+        $this->assertSame(['tepi_endotel', 'dinding_pembuluh'], array_column($hints, 'id'));
+        $this->assertSame('Tepi Endotel Cedera', $hints[0]['title']);
+        $this->assertSame('AN07', $package['pages'][0]['ar']['asset_id']);
+        $this->assertEqualsWithDelta(0.23, $hints[0]['anchor_y'], 0.0001);
+        $this->assertEqualsWithDelta(-0.08, $hints[1]['anchor_z'], 0.0001);
+    }
+
+    public static function invalidHintsProvider(): array
+    {
+        return [
+            'body kosong' => ['pages.0.ar.hints.0.body', '', 'pages.0.ar.hints.0.body'],
+            'anchor_x di luar rentang' => ['pages.0.ar.hints.0.anchor_x', 12.5, 'pages.0.ar.hints.0.anchor_x'],
+            'id ganda dalam satu halaman' => ['pages.0.ar.hints.1.id', 'tepi_endotel', 'draft'],
+            'id mengandung spasi' => ['pages.0.ar.hints.0.id', 'tepi endotel', 'pages.0.ar.hints.0.id'],
+            'key asing pada hint' => ['pages.0.ar.hints.0.icon', 'x', 'pages.0.ar.hints.0'],
+        ];
+    }
+
+    #[DataProvider('invalidHintsProvider')]
+    public function test_invalid_ar_hints_are_rejected_with_422(string $field, mixed $value, string $errorKey): void
+    {
+        $draft = $this->draftWithHints();
+        data_set($draft, $field, $value);
+
+        $this->actingAs(User::factory()->create(['role' => 'editor']));
+        $this->postJson('/latihan', ['case_key' => 'manifest-ar', 'edition' => 'ms60-local', 'draft' => $draft])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([$errorKey]);
+        $this->assertDatabaseCount('public_catalog_cases', 0);
+    }
+
+    public function test_same_hint_id_is_allowed_across_different_pages(): void
+    {
+        $draft = $this->draftWithHints();
+        $draft['pages'][1]['ar']['hints'] = [
+            ['id' => 'tepi_endotel', 'title' => 'Tepi Endotel Hlm. 37',
+                'body' => 'ID hint yang sama pada halaman berbeda tetap diizinkan.',
+                'anchor_x' => 0, 'anchor_y' => 0.1, 'anchor_z' => 0],
+        ];
+        $this->createDraft($draft);
+
+        $stored = $this->getJson('/latihan/manifest-ar')->assertOk()->json('draft');
+        $this->assertSame('tepi_endotel', $stored['pages'][0]['ar']['hints'][0]['id']);
+        $this->assertSame('tepi_endotel', $stored['pages'][1]['ar']['hints'][0]['id']);
+    }
+
     public function test_ar_object_without_placement_is_rejected_with_422(): void
     {
         $draft = $this->draft();

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Assignment;
+use App\Models\Attempt;
 use App\Models\AttemptAnswer;
 use App\Models\BookVersion;
 use App\Models\Classroom;
@@ -11,6 +12,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -28,7 +30,11 @@ class ClassroomController extends Controller
             return redirect()->route('editor.index');
         }
         if ($user->role === 'teacher') {
-            $classes = Classroom::where('teacher_id', $user->id)->withCount('students')->with('assignments')->orderBy('name')->get();
+            $classes = Classroom::where('teacher_id', $user->id)
+                ->withCount(['students', 'guests'])
+                ->with(['students:id,name,email', 'guests:id,class_id,name', 'assignments'])
+                ->orderBy('name')
+                ->get();
             $versions = BookVersion::where('status', 'published')->where('assignable', true)->orderBy('title')->get();
 
             return view('classrooms.teacher', compact('classes', 'versions'));
@@ -125,6 +131,7 @@ class ClassroomController extends Controller
             $latest = $history->first();
 
             return [
+                'id' => $participant->id,
                 'name' => $participant->name,
                 'guest' => $guest,
                 'status' => match (true) {
@@ -221,11 +228,44 @@ class ClassroomController extends Controller
         return response()->json(null, 204);
     }
 
+    public function removeStudent(Request $request, Classroom $classroom, User $student): RedirectResponse
+    {
+        $this->owner($request->user(), $classroom);
+        DB::transaction(function () use ($classroom, $student): void {
+            $classroom->students()->detach($student->id);
+            Attempt::where('user_id', $student->id)
+                ->whereIn('assignment_id', $classroom->assignments()->select('id'))
+                ->whereNull('submitted_at')
+                ->delete();
+        });
+
+        return back()->with('status', "Mahasiswa {$student->name} dikeluarkan dari kelas.");
+    }
+
+    public function removeGuest(Request $request, Classroom $classroom, ClassroomGuest $guest): RedirectResponse
+    {
+        $this->owner($request->user(), $classroom);
+        abort_unless($guest->class_id === $classroom->id, 404);
+        DB::transaction(function () use ($guest): void {
+            $guest->tokens()->delete();
+            Attempt::where('classroom_guest_id', $guest->id)->delete();
+            $guest->delete();
+        });
+
+        return back()->with('status', "Tamu {$guest->name} dihapus dari daftar kelas.");
+    }
+
     public function leave(Request $request, Classroom $classroom): JsonResponse
     {
         $user = $request->user();
         abort_unless($user->role === 'student', 403);
-        $user->classrooms()->detach($classroom->id);
+        DB::transaction(function () use ($user, $classroom): void {
+            $user->classrooms()->detach($classroom->id);
+            Attempt::where('user_id', $user->id)
+                ->whereIn('assignment_id', $classroom->assignments()->select('id'))
+                ->whereNull('submitted_at')
+                ->delete();
+        });
 
         return response()->json(null, 204);
     }

@@ -21,7 +21,9 @@ class CatalogDraft
             'entry_page_id' => $id,
             'pages' => 'required|array|list|max:100',
             'pages.*' => 'array:id,number,title,label,kind,body,ar_reference,marker_page,image_key,ar,links,quizzes',
-            'pages.*.ar' => 'nullable|array:placement_id,asset_id,mode,vuforia_db,vuforia_target',
+            'pages.*.ar' => 'nullable|array:placement_id,asset_id,mode,vuforia_db,vuforia_target,hints',
+            'pages.*.ar.hints' => 'sometimes|nullable|array|list|max:12',
+            'pages.*.ar.hints.*' => 'array:id,title,body,anchor_x,anchor_y,anchor_z',
             'pages.*.links.*' => 'array:label,target_page_id',
             'pages.*.quizzes.*' => 'array:id,title,intro,question,hint,correct_option_id,options',
             'pages.*.quizzes.*.options.*' => 'array:id,label,text,next_page_id',
@@ -39,6 +41,12 @@ class CatalogDraft
             $page.'ar.mode' => 'required_with:'.$page.'ar|in:observation,pra_ulasan,material,neutral',
             $page.'ar.vuforia_db' => 'nullable|string|max:160',
             $page.'ar.vuforia_target' => 'nullable|string|max:120',
+            $page.'ar.hints.*.id' => ['required', 'string', 'alpha_dash:ascii', 'max:80'],
+            $page.'ar.hints.*.title' => ['required', 'string', 'max:160'],
+            $page.'ar.hints.*.body' => ['required', 'string', 'max:600'],
+            $page.'ar.hints.*.anchor_x' => 'sometimes|nullable|numeric|between:-10,10',
+            $page.'ar.hints.*.anchor_y' => 'sometimes|nullable|numeric|between:-10,10',
+            $page.'ar.hints.*.anchor_z' => 'sometimes|nullable|numeric|between:-10,10',
             $page.'links' => 'present|array|list|max:80',
             $page.'links.*.label' => $text,
             $page.'links.*.target_page_id' => $id,
@@ -67,6 +75,10 @@ class CatalogDraft
             $this->check($ar === null ? $p['marker_page'] === null :
                 isset($markers[$ar]) && $markers[$ar] === $p['marker_page'], "Marker {$key} tidak terdaftar.");
             $this->check(($p['kind'] === 'quiz') === (bool) $p['quizzes'], "Tipe halaman {$key} tidak sesuai.");
+            if (!empty($p['ar']['hints'])) {
+                $hintIds = array_column($p['ar']['hints'], 'id');
+                $this->check(count(array_unique($hintIds)) === count($hintIds), "ID hint AR ganda pada halaman {$key}.");
+            }
             $graph[$key] = array_column($p['links'], 'target_page_id');
             foreach ($p['quizzes'] as $j => $q) {
                 $data['pages'][$i]['quizzes'][$j]['intro'] ??= '';

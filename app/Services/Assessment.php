@@ -36,6 +36,58 @@ class Assessment
         });
     }
 
+    public function recordStart(Assignment $assignment, User|ClassroomGuest $participant, string $sessionId, ?string $startedAt = null): Attempt
+    {
+        if ($participant instanceof ClassroomGuest) {
+            abort_unless($participant->class_id === $assignment->class_id, 403);
+            $identity = ['classroom_guest_id' => $participant->id];
+        } else {
+            abort_unless($participant->role === 'student' && $assignment->classroom->students()->whereKey($participant->id)->exists(), 403);
+            $identity = ['user_id' => $participant->id];
+        }
+
+        return DB::transaction(function () use ($assignment, $identity, $sessionId, $startedAt): Attempt {
+            $locked = Assignment::query()->lockForUpdate()->findOrFail($assignment->id);
+            $attempt = Attempt::query()->lockForUpdate()->find($sessionId);
+            $col = array_key_first($identity);
+            if ($attempt) {
+                abort_if($attempt->{$col} !== $identity[$col] || $attempt->assignment_id !== $locked->id, 409, 'ID sesi sudah dipakai.');
+
+                return $attempt;
+            }
+
+            $owned = $locked->attempts()->where($identity);
+            $existingOpen = (clone $owned)->whereNull('submitted_at')->first();
+            if ($existingOpen) {
+                return $existingOpen;
+            }
+
+            $this->checkDeadline($locked);
+            $ordinal = $owned->count() + 1;
+            if ($ordinal > $locked->max_attempts) {
+                throw ValidationException::withMessages(['attempt' => 'Batas percobaan tugas sudah tercapai.']);
+            }
+
+            $start = $startedAt ? $this->deviceTime($startedAt) : CarbonImmutable::now();
+            if ($start->lt($locked->created_at)) {
+                $start = CarbonImmutable::parse($locked->created_at);
+            }
+            if ($start->gt(now()->addMinutes(5))) {
+                $start = CarbonImmutable::now();
+            }
+
+            $attempt = new Attempt($identity + [
+                'assignment_id' => $locked->id,
+                'ordinal' => $ordinal,
+                'started_at' => $start,
+            ]);
+            $attempt->id = $sessionId;
+            $attempt->save();
+
+            return $attempt;
+        });
+    }
+
     public function required(Assignment $assignment): Collection
     {
         $catalog = $assignment->bookVersion->catalog;
@@ -98,6 +150,16 @@ class Assessment
             }
             $start = $attempt ? ($attempt->started_at ?? $attempt->created_at) : $this->deviceTime($payload['started_at']);
             $finish = $this->deviceTime($payload['finished_at']);
+            // Toleransi selisih jam perangkat ringan (+/- 15 menit terhadap created_at/now) agar sinkronisasi HP tidak gagal 422
+            if ($start->lt($locked->created_at) && $locked->created_at->diffInMinutes($start, true) <= 15) {
+                $start = CarbonImmutable::parse($locked->created_at);
+            }
+            if ($finish->lt($start) && $start->diffInSeconds($finish, true) <= 60) {
+                $finish = $start->addSeconds(1);
+            }
+            if ($finish->gt(now()->addMinutes(5)) && $finish->diffInMinutes(now(), true) <= 15) {
+                $finish = CarbonImmutable::now();
+            }
             if ($start->lt($locked->created_at) || $finish->lt($start) || $finish->gt(now()->addMinutes(5))
                 || ($locked->due_on && $finish->gt($locked->due_on->copy()->endOfDay()))) {
                 throw ValidationException::withMessages(['finished_at' => 'Waktu sesi berada di luar rentang tugas. Periksa jam perangkat.']);
@@ -115,6 +177,11 @@ class Assessment
             }
             foreach ($payload['answers'] as $answer) {
                 $answeredAt = $this->deviceTime($answer['answered_at']);
+                if ($answeredAt->lt($start) && $start->diffInMinutes($answeredAt, true) <= 15) {
+                    $answeredAt = $start;
+                } elseif ($answeredAt->gt($finish) && $answeredAt->diffInMinutes($finish, true) <= 15) {
+                    $answeredAt = $finish;
+                }
                 if ($answeredAt->lt($start) || $answeredAt->gt($finish)) {
                     throw ValidationException::withMessages(['answers' => 'Waktu jawaban di luar rentang sesi.']);
                 }

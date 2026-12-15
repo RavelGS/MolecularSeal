@@ -32,6 +32,40 @@ class AttemptController extends Controller
             : redirect()->route('attempt.read', [$attempt, $next]);
     }
 
+    public function apiStart(Request $request, Assignment $assignment): JsonResponse
+    {
+        $data = $request->validate([
+            'session_id' => ['required', 'uuid'],
+            'started_at' => ['nullable', 'date_format:Y-m-d\TH:i:sP'],
+        ]);
+        $attempt = $this->assessment->recordStart(
+            $assignment,
+            $request->user(),
+            strtolower($data['session_id']),
+            $data['started_at'] ?? null,
+        );
+
+        return response()->json(['data' => $this->payload($attempt)], $attempt->wasRecentlyCreated ? 201 : 200);
+    }
+
+    public function guestStart(Request $request, Assignment $assignment): JsonResponse
+    {
+        $guest = $request->user();
+        abort_unless($guest instanceof ClassroomGuest && $guest->tokenCan('classroom-guest') && $guest->class_id === $assignment->class_id, 403);
+        $data = $request->validate([
+            'session_id' => ['required', 'uuid'],
+            'started_at' => ['nullable', 'date_format:Y-m-d\TH:i:sP'],
+        ]);
+        $attempt = $this->assessment->recordStart(
+            $assignment,
+            $guest,
+            strtolower($data['session_id']),
+            $data['started_at'] ?? null,
+        );
+
+        return response()->json(['data' => $this->payload($attempt, false)], $attempt->wasRecentlyCreated ? 201 : 200);
+    }
+
     public function read(Request $request, Attempt $attempt, int $number): View|RedirectResponse
     {
         $this->owner($request, $attempt);

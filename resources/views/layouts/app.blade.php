@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Molecular Seal, buku cerita-kuis hemostasis dan portal belajar kelas.">
     <title>@yield('title', 'Beranda') · Molecular Seal</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-molecular-seal.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -99,7 +100,7 @@
 <header class="site-header">
     <div class="wrap masthead">
         <a class="brand" href="{{ route('home') }}">
-            <span class="brand-mark" aria-hidden="true">MS</span>
+            <img class="brand-mark-img" src="{{ asset('images/logo-molecular-seal.png') }}" alt="Logo Molecular Seal">
             <span><strong>Molecular Seal</strong><small>Buku interaktif &amp; portal hemostasis</small></span>
         </a>
         <div class="header-right">
@@ -141,6 +142,7 @@
 <footer class="site-footer">
     <div class="wrap footer-inner">
         <div class="footer-brand">
+            <img class="brand-mark-img" src="{{ asset('images/logo-molecular-seal.png') }}" alt="Logo Molecular Seal">
             <div class="footer-logos">
                 <img src="{{ asset('images/logo-telkom.png') }}" alt="Telkom University">
                 <img src="{{ asset('images/logo-prodi.png') }}" alt="Logo Program Studi">
