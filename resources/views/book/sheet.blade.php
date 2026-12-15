@@ -21,4 +21,11 @@
                href="{{ isset($attempt) ? route('attempt.read', [$attempt, $destination]) : route('book.show', [$version, $destination]) }}"></a>
         @endif
     @endforeach
+    @if(!empty($previewHotspots))
+        @foreach($previewHotspots as $idx => [$destination, $label, $x, $y, $w, $h])
+            <span class="book-spot-preview"
+                  style="left:{{ $x * 100 }}%;top:{{ $y * 100 }}%;width:{{ $w * 100 }}%;height:{{ $h * 100 }}%"
+                  title="{{ $label }} → hlm. {{ $destination }}">#{{ $idx + 1 }} → p.{{ $destination }}</span>
+        @endforeach
+    @endif
 </figure>

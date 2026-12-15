@@ -1,3 +1,4 @@
+// Delegated navigation & dialog handlers (safe across async reader swaps)
 document.addEventListener('change', (event) => {
     const select = event.target.closest('select[data-go]');
     if (!select || !select.value) return;
@@ -12,9 +13,10 @@ document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-open-dialog]');
     if (!button) return;
     const dialog = document.getElementById(button.dataset.openDialog);
-    if (dialog) dialog.showModal();
+    if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
 });
 
+// Confirmation guard for destructive or irreversible forms
 document.addEventListener('submit', (event) => {
     const form = event.target.closest('form[data-confirm]');
     if (!form) return;
@@ -23,6 +25,7 @@ document.addEventListener('submit', (event) => {
     }
 });
 
+// 1-click Copy button (Teacher class code & Editor URLs)
 document.addEventListener('click', async (event) => {
     const btn = event.target.closest('[data-copy-target]');
     if (!btn) return;
@@ -44,6 +47,48 @@ document.addEventListener('click', async (event) => {
     }, 1500);
 });
 
+// Password visibility toggle
+document.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-toggle-password]');
+    if (!btn) return;
+    const input = document.getElementById(btn.dataset.togglePassword);
+    if (!input) return;
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    btn.textContent = showing ? 'Lihat' : 'Tutup';
+});
+
+// JSON Format & Validate helper (Editor practice draft)
+document.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-json-format]');
+    if (!btn) return;
+    const area = document.getElementById(btn.dataset.jsonFormat);
+    const status = document.getElementById(btn.dataset.jsonStatus || '');
+    if (!area) return;
+    try {
+        const parsed = JSON.parse(area.value);
+        area.value = JSON.stringify(parsed, null, 2);
+        if (status) {
+            status.textContent = 'JSON valid & dirapikan';
+            status.className = 'json-status is-ok';
+        }
+    } catch (err) {
+        if (status) {
+            status.textContent = 'JSON tidak valid: ' + err.message;
+            status.className = 'json-status is-err';
+        }
+    }
+});
+
+// Editor hotspot preview toggle
+document.addEventListener('change', (event) => {
+    const toggle = event.target.closest('[data-hotspot-toggle]');
+    if (!toggle) return;
+    const sheet = document.querySelector('.book-sheet');
+    if (sheet) sheet.classList.toggle('show-hotspots', toggle.checked);
+});
+
+// Table row status filter (Teacher results)
 const filter = document.querySelector('[data-row-filter]');
 if (filter) {
     filter.closest('label').hidden = false;
@@ -54,29 +99,60 @@ if (filter) {
     });
 }
 
-// Interactive Hero Book Page-Flip Carousel (auto-advances every 2.8s, pauses on hover)
+// Client-side CSV export (Teacher results)
+document.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-export-csv]');
+    if (!btn) return;
+    const table = document.getElementById(btn.dataset.exportCsv);
+    if (!table) return;
+    const rows = [...table.querySelectorAll('tr')].filter((r) => !r.hidden);
+    const csv = rows.map((tr) => [...tr.querySelectorAll('th, td')]
+        .slice(0, 4)
+        .map((cell) => '"' + (cell.dataset.csv ?? cell.innerText.replace(/\s+/g, ' ').trim()).replace(/"/g, '""') + '"')
+        .join(',')
+    ).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = btn.dataset.csvFilename || 'hasil-siswa.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+});
+
+// Interactive Tutorial Tabs
+const tutTabs = [...document.querySelectorAll('[data-tut-tab]')];
+if (tutTabs.length) {
+    const panels = [...document.querySelectorAll('[data-tut-panel]')];
+    tutTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tutTab;
+            tutTabs.forEach((t) => {
+                const active = t === tab;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            panels.forEach((p) => { p.hidden = p.dataset.tutPanel !== target; });
+        });
+    });
+}
+
+// Interactive Hero Book Page-Flip Carousel (clean: title + prev/next only)
 const carousel = document.querySelector('[data-book-carousel]');
 if (carousel) {
     const slides = [...carousel.querySelectorAll('.book-slide')];
-    const dots = [...carousel.querySelectorAll('[data-carousel-dot]')];
-    const badgeEl = carousel.querySelector('[data-carousel-badge]');
     const titleEl = carousel.querySelector('[data-carousel-title]');
-    const subEl = carousel.querySelector('[data-carousel-sub]');
-    const delay = Number(carousel.dataset.interval) || 2800;
+    const delay = Number(carousel.dataset.interval) || 3200;
     let index = 0;
     let timer = null;
 
     const showSlide = (next) => {
         index = (next + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
-        dots.forEach((d, i) => {
-            d.classList.toggle('is-active', i === index);
-            d.setAttribute('aria-selected', i === index ? 'true' : 'false');
-        });
         const active = slides[index];
-        if (badgeEl) badgeEl.textContent = active.dataset.badge || '';
         if (titleEl) titleEl.textContent = active.dataset.title || '';
-        if (subEl) subEl.textContent = active.dataset.sub || '';
     };
 
     const start = () => {
@@ -91,7 +167,6 @@ if (carousel) {
 
     carousel.querySelector('[data-carousel-prev]')?.addEventListener('click', () => { stop(); showSlide(index - 1); start(); });
     carousel.querySelector('[data-carousel-next]')?.addEventListener('click', () => { stop(); showSlide(index + 1); start(); });
-    dots.forEach((dot) => dot.addEventListener('click', () => { stop(); showSlide(Number(dot.dataset.carouselDot)); start(); }));
     carousel.addEventListener('mouseenter', stop);
     carousel.addEventListener('mouseleave', start);
     carousel.addEventListener('focusin', stop);
@@ -152,13 +227,11 @@ if (arTabs.length) {
     });
 }
 
-// Botanical Hemostasis Scroll Parallax & 4-Stage Indicator
+// Botanical Hemostasis Scroll Parallax (scroll progress rail removed)
 const parallaxLayers = [...document.querySelectorAll('.vascular-backdrop [data-parallax]')];
-const stageRail = document.querySelector('[data-stage-rail]');
-const stageNodes = stageRail ? [...stageRail.querySelectorAll('.stage-node')] : [];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if ((parallaxLayers.length || stageNodes.length) && !reducedMotion) {
+if (parallaxLayers.length && !reducedMotion) {
     let ticking = false;
     const updateScrollEffects = () => {
         const y = window.scrollY;
@@ -168,13 +241,6 @@ if ((parallaxLayers.length || stageNodes.length) && !reducedMotion) {
             const speed = parseFloat(layer.dataset.parallax) || 0.2;
             const maxShiftVh = layer.classList.contains('v-wall') ? 10 : speed * 58;
             layer.style.transform = `translate3d(0, ${-(ratio * maxShiftVh).toFixed(2)}vh, 0)`;
-        }
-        if (stageRail && stageNodes.length) {
-            stageRail.hidden = max < 180;
-            if (max >= 180) {
-                const activeIdx = Math.floor(Math.min(0.999, ratio) * stageNodes.length);
-                stageNodes.forEach((node, idx) => node.classList.toggle('is-active', idx === activeIdx));
-            }
         }
         ticking = false;
     };
@@ -188,7 +254,7 @@ if ((parallaxLayers.length || stageNodes.length) && !reducedMotion) {
     updateScrollEffects();
 }
 
-// Stylized E-book Page Grid Dropdown with AR Markers (delegated so async swaps work cleanly)
+// Stylized E-book Page Grid Dropdown with AR Markers
 const closeAllGridSelects = (except = null) => {
     for (const box of document.querySelectorAll('[data-grid-select].is-open')) {
         if (box === except) continue;
@@ -253,7 +319,6 @@ document.addEventListener('keydown', (event) => {
                 return;
             }
 
-            // Preload the next page image briefly so the swap does not flash blank
             const nextImg = nextContainer.querySelector('.book-sheet img');
             if (nextImg && nextImg.getAttribute('src')) {
                 await new Promise((resolve) => {

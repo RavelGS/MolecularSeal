@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Molecular Seal, buku cerita-kuis hemostasis dan portal belajar kelas.">
     <title>@yield('title', 'Beranda') · Molecular Seal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('molecular.css') }}">
     <script defer src="{{ asset('qrcode.js') }}"></script>
     <script defer src="{{ asset('molecular.js') }}"></script>
@@ -29,31 +32,31 @@
             <path d="M128,0 C168,240 62,460 124,700 C172,880 78,1040 132,1200" fill="none" stroke="#215e57" stroke-opacity="0.20" stroke-width="1"/>
             <path d="M84,0 C120,250 32,460 88,710 C128,890 48,1050 94,1200" fill="none" stroke="#8f3e39" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 7"/>
         </svg>
-        <svg class="v-layer v-bg" data-parallax="0.18" viewBox="0 0 300 1200">
-            <ellipse cx="144" cy="185" rx="19" ry="12" fill="url(#rbcBurg)" transform="rotate(-20 144 185)"/>
-            <ellipse cx="78" cy="540" rx="21" ry="13.5" fill="url(#rbcBurg)" transform="rotate(14 78 540)"/>
-            <ellipse cx="150" cy="900" rx="20" ry="13" fill="url(#rbcBurg)" transform="rotate(-12 150 900)"/>
+        <svg class="v-layer v-bg" data-parallax="0.18" viewBox="0 0 300 1200" preserveAspectRatio="xMinYMin slice" overflow="visible">
+            <ellipse cx="145" cy="195" rx="19" ry="12" fill="url(#rbcBurg)" transform="rotate(-20 145 195)"/>
+            <ellipse cx="96" cy="540" rx="21" ry="13.5" fill="url(#rbcBurg)" transform="rotate(14 96 540)"/>
+            <ellipse cx="152" cy="900" rx="20" ry="13" fill="url(#rbcBurg)" transform="rotate(-12 152 900)"/>
         </svg>
-        <svg class="v-layer v-mid" data-parallax="0.34" viewBox="0 0 300 1200">
-            <g class="sway" transform="translate(86,255) rotate(-14)">
-                <ellipse rx="28" ry="18.5" fill="url(#rbcBurg)"/>
-                <ellipse rx="13" ry="7.5" fill="#521d19" opacity="0.4"/>
-            </g>
-            <g class="sway s2" transform="translate(136,445)">
-                <path d="M0,-8 L2.5,-2.5 L8.5,-1.5 L3.5,2 L5.5,8 L0,4.5 L-5.5,7.5 L-3.5,1.5 L-8.5,-2 L-2.5,-2.5 Z" fill="#b88c34" opacity="0.62"/>
-            </g>
-            <g class="sway s3" transform="translate(112,645) rotate(22)">
-                <ellipse rx="26" ry="17" fill="url(#rbcBurg)"/>
-                <ellipse rx="12" ry="7" fill="#521d19" opacity="0.4"/>
-            </g>
-            <g class="sway" transform="translate(74,985) rotate(-18)">
+        <svg class="v-layer v-mid" data-parallax="0.34" viewBox="0 0 300 1200" preserveAspectRatio="xMinYMin slice" overflow="visible">
+            <g class="sway" transform="translate(96,265) rotate(-14)">
                 <ellipse rx="27" ry="18" fill="url(#rbcBurg)"/>
                 <ellipse rx="12.5" ry="7" fill="#521d19" opacity="0.4"/>
             </g>
+            <g class="sway s2" transform="translate(148,455)">
+                <path d="M0,-8 L2.5,-2.5 L8.5,-1.5 L3.5,2 L5.5,8 L0,4.5 L-5.5,7.5 L-3.5,1.5 L-8.5,-2 L-2.5,-2.5 Z" fill="#b88c34" opacity="0.62"/>
+            </g>
+            <g class="sway s3" transform="translate(118,655) rotate(22)">
+                <ellipse rx="25" ry="16.5" fill="url(#rbcBurg)"/>
+                <ellipse rx="11.5" ry="6.5" fill="#521d19" opacity="0.4"/>
+            </g>
+            <g class="sway" transform="translate(94,985) rotate(-18)">
+                <ellipse rx="26" ry="17" fill="url(#rbcBurg)"/>
+                <ellipse rx="12" ry="7" fill="#521d19" opacity="0.4"/>
+            </g>
         </svg>
-        <svg class="v-layer v-fg" data-parallax="0.54" viewBox="0 0 300 1200">
-            <ellipse cx="38" cy="415" rx="38" ry="25" fill="url(#rbcBurg)" transform="rotate(16 38 415)"/>
-            <ellipse cx="50" cy="845" rx="40" ry="26" fill="url(#rbcBurg)" transform="rotate(-22 50 845)"/>
+        <svg class="v-layer v-fg" data-parallax="0.52" viewBox="0 0 300 1200" preserveAspectRatio="xMinYMin slice" overflow="visible">
+            <ellipse cx="82" cy="425" rx="34" ry="22" fill="url(#rbcBurg)" transform="rotate(16 82 425)"/>
+            <ellipse cx="86" cy="845" rx="36" ry="23" fill="url(#rbcBurg)" transform="rotate(-22 86 845)"/>
         </svg>
     </div>
     <div class="vessel-side right">
@@ -69,31 +72,30 @@
             <path d="M172,0 C132,250 232,465 170,705 C120,885 218,1050 162,1200" fill="none" stroke="#215e57" stroke-opacity="0.20" stroke-width="1"/>
             <path d="M214,0 C178,255 266,470 212,715 C168,895 250,1055 204,1200" fill="none" stroke="#8f3e39" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 7"/>
         </svg>
-        <svg class="v-layer v-mid" data-parallax="0.36" viewBox="0 0 300 1200">
-            <g class="sway s3" transform="translate(210,310) rotate(18)">
-                <ellipse rx="28" ry="18.5" fill="url(#rbcBurg)"/>
-                <ellipse rx="13" ry="7.5" fill="#521d19" opacity="0.4"/>
+        <svg class="v-layer v-bg" data-parallax="0.19" viewBox="0 0 300 1200" preserveAspectRatio="xMaxYMin slice" overflow="visible">
+            <ellipse cx="155" cy="220" rx="19" ry="12" fill="url(#rbcBurg)" transform="rotate(18 155 220)"/>
+            <ellipse cx="196" cy="610" rx="20" ry="13" fill="url(#rbcBurg)" transform="rotate(-14 196 610)"/>
+            <ellipse cx="162" cy="960" rx="19" ry="12" fill="url(#rbcBurg)" transform="rotate(12 162 960)"/>
+        </svg>
+        <svg class="v-layer v-mid" data-parallax="0.36" viewBox="0 0 300 1200" preserveAspectRatio="xMaxYMin slice" overflow="visible">
+            <g class="sway s3" transform="translate(204,310) rotate(18)">
+                <ellipse rx="27" ry="18" fill="url(#rbcBurg)"/>
+                <ellipse rx="12.5" ry="7" fill="#521d19" opacity="0.4"/>
             </g>
-            <g class="sway s2" transform="translate(168,545)">
+            <g class="sway s2" transform="translate(158,545)">
                 <path d="M0,-8 L2.5,-2.5 L8.5,-1.5 L3.5,2 L5.5,8 L0,4.5 L-5.5,7.5 L-3.5,1.5 L-8.5,-2 L-2.5,-2.5 Z" fill="#b88c34" opacity="0.62"/>
             </g>
-            <g class="sway" transform="translate(186,760) rotate(-18)">
-                <ellipse rx="26" ry="17" fill="url(#rbcBurg)"/>
-                <ellipse rx="12" ry="7" fill="#521d19" opacity="0.4"/>
+            <g class="sway" transform="translate(192,765) rotate(-18)">
+                <ellipse rx="25" ry="16.5" fill="url(#rbcBurg)"/>
+                <ellipse rx="11.5" ry="6.5" fill="#521d19" opacity="0.4"/>
             </g>
         </svg>
-        <svg class="v-layer v-fg" data-parallax="0.56" viewBox="0 0 300 1200">
-            <ellipse cx="256" cy="560" rx="40" ry="26" fill="url(#rbcBurg)" transform="rotate(-16 256 560)"/>
-            <ellipse cx="242" cy="990" rx="36" ry="24" fill="url(#rbcBurg)" transform="rotate(20 242 990)"/>
+        <svg class="v-layer v-fg" data-parallax="0.54" viewBox="0 0 300 1200" preserveAspectRatio="xMaxYMin slice" overflow="visible">
+            <ellipse cx="214" cy="560" rx="35" ry="23" fill="url(#rbcBurg)" transform="rotate(-16 214 560)"/>
+            <ellipse cx="208" cy="990" rx="33" ry="21" fill="url(#rbcBurg)" transform="rotate(20 208 990)"/>
         </svg>
     </div>
 </div>
-<aside class="stage-rail" data-stage-rail aria-hidden="true">
-    <span class="stage-node is-active" data-tip="1 · Luka Endotel"></span>
-    <span class="stage-node" data-tip="2 · Adhesi Trombosit"></span>
-    <span class="stage-node" data-tip="3 · Kaskade Koagulasi"></span>
-    <span class="stage-node" data-tip="4 · Stabilisasi Fibrin"></span>
-</aside>
 <header class="site-header">
     <div class="wrap masthead">
         <a class="brand" href="{{ route('home') }}">
@@ -149,10 +151,51 @@
             </div>
         </div>
         <div class="footer-meta">
-            <span>Project AR · PWI 2 · PPBM · By Panitia OKKE</span>
+            <span>Project AR · PWI 2 · PPBM · By Panitia OKKE · <button type="button" class="link-button" data-open-dialog="about-architecture">Arsitektur sistem</button></span>
             <span>&copy; {{ date('Y') }} Molecular Seal · MS60 Refactor Navigasi</span>
         </div>
     </div>
 </footer>
+<dialog id="about-architecture" class="modal-dialog">
+    <div class="split modal-head">
+        <div>
+            <p class="eyebrow">Tentang Proyek</p>
+            <h2>Arsitektur &amp; Teknologi</h2>
+        </div>
+        <form method="dialog"><button class="button small">Tutup</button></form>
+    </div>
+    <div class="tech-grid">
+        <div class="tech-group">
+            <h3>Web &amp; REST API</h3>
+            <div class="tech-pills">
+                <span class="tech-pill">Laravel 12</span>
+                <span class="tech-pill">PHP 8.2</span>
+                <span class="tech-pill">Laravel Sanctum</span>
+                <span class="tech-pill">Blade MVC</span>
+                <span class="tech-pill">MariaDB / SQLite</span>
+                <span class="tech-pill">REST JSON &amp; ETag</span>
+            </div>
+        </div>
+        <div class="tech-group">
+            <h3>Aplikasi Mobile &amp; AR</h3>
+            <div class="tech-pills">
+                <span class="tech-pill">Unity 6 (6000.3)</span>
+                <span class="tech-pill">Vuforia Engine 11</span>
+                <span class="tech-pill">C# Runtime</span>
+                <span class="tech-pill">uGUI &amp; TMP Canvas</span>
+                <span class="tech-pill">Offline UUID Sync</span>
+            </div>
+        </div>
+        <div class="tech-group">
+            <h3>Aset &amp; Pengujian</h3>
+            <div class="tech-pills">
+                <span class="tech-pill">Blender 3D (FBX)</span>
+                <span class="tech-pill">Master 2D SVG/PNG</span>
+                <span class="tech-pill">PHPUnit</span>
+                <span class="tech-pill">Postman &amp; Newman</span>
+            </div>
+        </div>
+    </div>
+</dialog>
 </body>
 </html>
