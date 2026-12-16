@@ -75,18 +75,75 @@
 
                 <div class="rows">
                     @forelse($classroom->assignments->sortByDesc('id') as $assignment)
+                        @php
+                            $caseLabel = $assignment->case_id === 'K1' ? 'Seri A · Rekaman A (K1)' : 'Seri B · Rekaman B (K2)';
+                        @endphp
                         <div class="row">
                             <div>
                                 <strong>{{ $assignment->name }}</strong>
-                                <p class="muted">Kasus {{ substr($assignment->case_id, 1) }} · {{ $assignment->due_on?->format('d/m/Y') ?? 'Tanpa tenggat' }} · Maks. {{ $assignment->max_attempts }}× coba</p>
+                                <p class="muted">{{ $caseLabel }} · {{ $assignment->bookVersion?->title ?? 'Buku' }} · {{ $assignment->due_on?->format('d/m/Y') ?? 'Tanpa tenggat' }} · Maks. {{ $assignment->max_attempts }}× coba</p>
                             </div>
-                            <a class="button small" href="{{ route('assignments.results', $assignment) }}">Lihat hasil</a>
+                            <div class="actions">
+                                <a class="button small" href="{{ route('assignments.results', $assignment) }}">Lihat hasil</a>
+                                <button class="button small" type="button" data-open-dialog="edit-task-modal-{{ $assignment->id }}">Atur</button>
+                                <form method="post" action="{{ route('assignments.destroy', $assignment) }}"
+                                      data-confirm="Hapus tugas '{{ $assignment->name }}'?{{ ($assignment->attempts_count ?? 0) > 0 ? ' Seluruh riwayat pengerjaan siswa pada tugas ini ikut dihapus permanen.' : '' }}">
+                                    @csrf
+                                    @method('delete')
+                                    <button class="button small danger" type="submit">Hapus</button>
+                                </form>
+                            </div>
                         </div>
                     @empty
                         <p class="muted">Belum ada tugas di kelas ini. Klik <strong>+ Buat tugas</strong> untuk menambahkan.</p>
                     @endforelse
                 </div>
             </section>
+
+            @foreach($classroom->assignments->sortByDesc('id') as $assignment)
+                <dialog id="edit-task-modal-{{ $assignment->id }}" class="modal-dialog">
+                    <div class="split modal-head">
+                        <div>
+                            <p class="eyebrow">{{ $classroom->name }}</p>
+                            <h2>Atur tugas</h2>
+                        </div>
+                        <form method="dialog"><button class="button small">Tutup</button></form>
+                    </div>
+                    <form class="fields" method="post" action="{{ route('assignments.update', $assignment) }}">
+                        @csrf
+                        @method('put')
+                        <label class="wide">Nama tugas <input name="name" value="{{ $assignment->name }}" required maxlength="120"></label>
+                        @if(($assignment->attempts_count ?? 0) === 0)
+                            <label>Kasus buku (Menu Play)
+                                <select name="case_id">
+                                    <option value="K1" @selected($assignment->case_id === 'K1')>Seri A · Rekaman A (K1)</option>
+                                    <option value="K2" @selected($assignment->case_id === 'K2')>Seri B · Rekaman B (K2)</option>
+                                </select>
+                            </label>
+                            <label>Versi buku
+                                <select name="book_version_id">
+                                    @foreach($versions as $version)
+                                        <option value="{{ $version->id }}" @selected($assignment->book_version_id === $version->id)>{{ $version->title }}</option>
+                                    @endforeach
+                                </select>
+                            </label>
+                        @else
+                            <div class="wide">
+                                <p class="muted">Kasus ({{ $assignment->case_id === 'K1' ? 'Seri A · Rekaman A' : 'Seri B · Rekaman B' }}) dan versi buku terkunci karena sudah ada {{ $assignment->attempts_count }} percobaan siswa.</p>
+                            </div>
+                        @endif
+                        <label>Tenggat <input type="date" name="due_on" value="{{ $assignment->due_on?->format('Y-m-d') }}"></label>
+                        <label>Jumlah percobaan <input type="number" name="max_attempts" min="1" max="5" value="{{ $assignment->max_attempts }}" required></label>
+                        <label class="wide">Pembahasan
+                            <select name="show_discussion">
+                                <option value="1" @selected($assignment->show_discussion)>Tampilkan setelah selesai</option>
+                                <option value="0" @selected(!$assignment->show_discussion)>Sembunyikan pada hasil tugas</option>
+                            </select>
+                        </label>
+                        <div class="actions wide"><button class="button primary" type="submit">Simpan perubahan</button></div>
+                    </form>
+                </dialog>
+            @endforeach
 
             <dialog id="roster-modal-{{ $classroom->id }}" class="modal-dialog">
                 <div class="split modal-head">
@@ -160,8 +217,8 @@
                 </div>
                 <form class="fields" method="post" action="{{ route('assignments.store', $classroom) }}">
                     @csrf
-                    <label class="wide">Nama tugas <input name="name" placeholder="Contoh: Kuis Hemostasis Kasus 1" required maxlength="120"></label>
-                    <label>Kasus <select name="case_id"><option value="K1">Kasus 1</option><option value="K2">Kasus 2</option></select></label>
+                    <label class="wide">Nama tugas <input name="name" placeholder="Contoh: Tugas Seri A - Hemostasis" required maxlength="120"></label>
+                    <label>Kasus buku (Menu Play) <select name="case_id"><option value="K1">Seri A · Rekaman A (K1)</option><option value="K2">Seri B · Rekaman B (K2)</option></select></label>
                     <label>Versi buku <select name="book_version_id">@foreach($versions as $version)<option value="{{ $version->id }}">{{ $version->title }}</option>@endforeach</select></label>
                     <label>Tenggat <input type="date" name="due_on"></label>
                     <label>Jumlah percobaan <input type="number" name="max_attempts" min="1" max="5" value="1" required></label>

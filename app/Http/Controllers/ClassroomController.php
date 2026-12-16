@@ -32,10 +32,13 @@ class ClassroomController extends Controller
         if ($user->role === 'teacher') {
             $classes = Classroom::where('teacher_id', $user->id)
                 ->withCount(['students', 'guests'])
-                ->with(['students:id,name,email', 'guests:id,class_id,name', 'assignments'])
+                ->with(['students:id,name,email', 'guests:id,class_id,name', 'assignments' => fn ($q) => $q->withCount('attempts')])
                 ->orderBy('name')
                 ->get();
-            $versions = BookVersion::where('status', 'published')->where('assignable', true)->orderBy('title')->get();
+            $versions = BookVersion::where('status', 'published')->where('assignable', true)
+                ->orderByRaw('case when slug = ? then 0 else 1 end', [BookVersion::MS60_EBOOK])
+                ->orderBy('title')
+                ->get();
 
             return view('classrooms.teacher', compact('classes', 'versions'));
         }
@@ -115,6 +118,39 @@ class ClassroomController extends Controller
         return $request->routeIs('api.*')
             ? response()->json(['data' => $assignment], 201)
             : back()->with('status', "Tugas {$assignment->name} dibuat.");
+    }
+
+    public function updateAssignment(Request $request, Assignment $assignment): RedirectResponse
+    {
+        $this->owner($request->user(), $assignment->classroom);
+        $hasAttempts = $assignment->attempts()->exists();
+        $rules = [
+            'name' => ['required', 'string', 'max:120'],
+            'due_on' => ['nullable', 'date_format:Y-m-d'],
+            'max_attempts' => ['required', 'integer', 'min:1', 'max:5'],
+            'show_discussion' => ['required', 'boolean'],
+        ];
+        if (!$hasAttempts) {
+            $rules['case_id'] = ['required', Rule::in(['K1', 'K2'])];
+            $rules['book_version_id'] = ['required', 'integer', Rule::exists('book_versions', 'id')->where('status', 'published')->where('assignable', true)];
+        }
+        $data = $request->validate($rules);
+        $assignment->update($data);
+
+        return back()->with('status', "Pengaturan tugas {$assignment->name} diperbarui.");
+    }
+
+    public function destroyAssignment(Request $request, Assignment $assignment): RedirectResponse
+    {
+        $this->owner($request->user(), $assignment->classroom);
+        $name = $assignment->name;
+        DB::transaction(function () use ($assignment): void {
+            AttemptAnswer::whereIn('attempt_id', $assignment->attempts()->select('id'))->delete();
+            $assignment->attempts()->delete();
+            $assignment->delete();
+        });
+
+        return back()->with('status', "Tugas {$name} berhasil dihapus.");
     }
 
     public function results(Request $request, Assignment $assignment): JsonResponse|View

@@ -35,6 +35,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/kelas/{classroom}/tamu/{guest}', [ClassroomController::class, 'removeGuest'])->name('classes.guests.destroy');
     Route::post('/kelas/{classroom}/kode', [ClassroomController::class, 'rotate'])->name('classes.rotate');
     Route::post('/kelas/{classroom}/tugas', [ClassroomController::class, 'assignment'])->name('assignments.store');
+    Route::put('/tugas/{assignment}', [ClassroomController::class, 'updateAssignment'])->name('assignments.update');
+    Route::delete('/tugas/{assignment}', [ClassroomController::class, 'destroyAssignment'])->name('assignments.destroy');
     Route::get('/tugas/{assignment}/hasil', [ClassroomController::class, 'results'])->name('assignments.results');
     Route::post('/tugas/{assignment}/mulai', [AttemptController::class, 'start'])->name('attempt.start');
     Route::get('/sesi/{attempt}/halaman/{number}', [AttemptController::class, 'read'])->whereNumber('number')->name('attempt.read');

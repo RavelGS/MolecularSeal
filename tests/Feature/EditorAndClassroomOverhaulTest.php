@@ -191,4 +191,62 @@ class EditorAndClassroomOverhaulTest extends TestCase
             ->assertJsonPath('data.students.0.status', 'finished')
             ->assertJsonPath('data.students.0.score', 100);
     }
+
+    public function test_teacher_can_update_and_delete_assignment_with_case_lock_after_attempts(): void
+    {
+        $this->seed(BookSeeder::class);
+        $book = BookVersion::where('assignable', true)->firstOrFail();
+        $teacher = User::factory()->create(['role' => 'teacher']);
+        $student = User::factory()->create(['role' => 'student']);
+        $classroom = Classroom::create(['teacher_id' => $teacher->id, 'name' => 'Kelas Atur Tugas', 'code' => 'MS-ATUR01']);
+        $classroom->students()->attach($student->id);
+
+        $assignment = $classroom->assignments()->create([
+            'name' => 'Tugas Awal', 'case_id' => 'K1', 'book_version_id' => $book->id, 'max_attempts' => 1, 'show_discussion' => true,
+        ]);
+
+        // Belum ada percobaan: guru boleh ubah judul, kasus K1 -> K2, dan maksimal percobaan
+        $this->actingAs($teacher)
+            ->put(route('assignments.update', $assignment), [
+                'name' => 'Tugas Seri B Revisi',
+                'case_id' => 'K2',
+                'book_version_id' => $book->id,
+                'due_on' => '2026-12-25',
+                'max_attempts' => 3,
+                'show_discussion' => '0',
+            ])
+            ->assertRedirect();
+
+        $assignment->refresh();
+        $this->assertSame('Tugas Seri B Revisi', $assignment->name);
+        $this->assertSame('K2', $assignment->case_id);
+        $this->assertSame(3, $assignment->max_attempts);
+        $this->assertFalse((bool) $assignment->show_discussion);
+
+        // Setelah ada percobaan, case_id tidak berubah walau dikirim, pengaturan tenggat/nama tetap bisa diubah
+        app(Assessment::class)->start($assignment, $student);
+        $this->actingAs($teacher)
+            ->put(route('assignments.update', $assignment), [
+                'name' => 'Tugas Seri B Final',
+                'case_id' => 'K1',
+                'book_version_id' => $book->id,
+                'due_on' => null,
+                'max_attempts' => 4,
+                'show_discussion' => '1',
+            ])
+            ->assertRedirect();
+
+        $assignment->refresh();
+        $this->assertSame('Tugas Seri B Final', $assignment->name);
+        $this->assertSame('K2', $assignment->case_id);
+        $this->assertSame(4, $assignment->max_attempts);
+
+        // Guru bisa menghapus tugas beserta percobaannya secara bersih
+        $this->actingAs($teacher)
+            ->delete(route('assignments.destroy', $assignment))
+            ->assertRedirect();
+
+        $this->assertDatabaseMissing('assignments', ['id' => $assignment->id]);
+        $this->assertDatabaseCount('attempts', 0);
+    }
 }
